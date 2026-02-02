@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE EMPRESS : CLINICAL REVIEW</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Pretendard:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: #fdfbf7;
+            color: #4a4a4a;
+            overflow-x: hidden;
+            background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png");
+        }
+        .serif-font { font-family: 'Nanum Myeongjo', serif; }
+        .eng-font { font-family: 'Cinzel', serif; }
+        
+        /* Gold Gradient */
+        .gold-text {
+            background: linear-gradient(to right, #b8860b, #d4af37, #fcd34d, #b8860b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        /* Photo Frame */
+        .comparison-frame {
+            border: 1px solid #d4af37;
+            padding: 15px;
+            background: #fff;
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15);
+            position: relative;
+            margin-bottom: 40px;
+        }
+        .comparison-frame::before {
+            content: ''; position: absolute; top: 5px; left: 5px; right: 5px; bottom: 5px;
+            border: 1px solid #fce7f3; pointer-events: none;
+        }
+        .photo-label {
+            background: #0f172a; color: #d4af37;
+            font-size: 10px; padding: 4px 10px; font-weight: bold;
+            display: inline-block; margin-bottom: 8px; font-family: 'Cinzel', serif;
+            letter-spacing: 0.1em;
+        }
+
+        /* Analysis Points */
+        .analysis-point {
+            border-left: 3px solid #d4af37;
+            padding-left: 15px;
+            margin-bottom: 25px;
+        }
+        .point-title { color: #881337; font-weight: bold; font-family: 'Nanum Myeongjo', serif; font-size: 1.1rem; }
+        .point-desc { font-size: 0.9rem; color: #555; line-height: 1.6; margin-top: 5px; }
+
+        /* Animation */
+        .fade-in-up { animation: fadeInUp 1.2s ease-out forwards; opacity: 0; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Image Styling */
+        .ba-image {
+            width: 100%; height: auto; display: block;
+            border: 1px solid #eee; margin-bottom: 5px;
+            filter: contrast(1.02); /* 사진 선명하게 */
+        }
+    </style>
+</head>
+<body class="max-w-xl mx-auto min-h-screen bg-[#fffbf0] shadow-2xl border-x border-[#e5e5e5]">
+
+    <!-- Header -->
+    <header class="pt-16 pb-8 px-6 text-center">
+        <div class="fade-in-up">
+            <i class="fas fa-crown text-3xl text-[#d4af37] mb-3"></i>
+            <p class="eng-font text-[#b45309] text-xs font-bold tracking-[0.3em] mb-2 uppercase">Clinical Review Report</p>
+            <h1 class="serif-font text-2xl font-bold text-[#2a0a0a] mb-2">
+                제 1막 : 비움의 기적<br>
+                <span class="gold-text text-3xl">중간 점검 리포트</span>
+            </h1>
+            <div class="w-10 h-[1px] bg-[#d4af37] mx-auto my-6"></div>
+            <p class="text-sm text-[#5d4037]">
+                To. 손경수 여제님<br>
+                "단 7일 만에 일어난 세포의 혁명"
+            </p>
+        </div>
+    </header>
+
+    <!-- Photo Section (2 Photos) -->
+    <section class="px-6 fade-in-up" style="animation-delay: 0.2s;">
+        
+        <!-- CASE 1 -->
+        <div class="comparison-frame">
+            <div class="flex justify-between items-center mb-2 px-1">
+                <span class="photo-label">CLINICAL CASE 01</span>
+                <span class="text-xs text-[#888] font-serif">정면 변화 (Front View)</span>
+            </div>
+            
+            <!-- [중요] 첫 번째 비교 사진 (파일명: review_photo1.jpg) -->
+            <img src="review_photo1.jpg" onerror="this.src='https://placehold.co/600x600/e2e8f0/888?text=Image+1+Not+Found'" class="ba-image" alt="Before After 1">
+            
+            <p class="text-center text-xs text-[#b45309] mt-3 font-bold bg-[#fff7ed] py-2 rounded">
+                "안색 정화 및 전체적인 붓기 감소 확인"
+            </p>
+        </div>
+
+        <!-- CASE 2 -->
+        <div class="comparison-frame">
+            <div class="flex justify-between items-center mb-2 px-1">
+                <span class="photo-label">CLINICAL CASE 02</span>
+                <span class="text-xs text-[#888] font-serif">측면/디테일 (Detail View)</span>
+            </div>
+            
+            <!-- [중요] 두 번째 비교 사진 (파일명: review_photo2.jpg) -->
+            <img src="review_photo2.jpg" onerror="this.src='https://placehold.co/600x600/e2e8f0/888?text=Image+2+Not+Found'" class="ba-image" alt="Before After 2">
+            
+            <p class="text-center text-xs text-[#b45309] mt-3 font-bold bg-[#fff7ed] py-2 rounded">
+                "턱 라인 리프팅 및 눈매 또렷함 확인"
+            </p>
+        </div>
+
+    </section>
+
+    <!-- Analysis Section -->
+    <section class="px-6 py-8 bg-white fade-in-up" style="animation-delay: 0.4s;">
+        <div class="text-center mb-10">
+            <h2 class="serif-font text-xl text-[#2a0a0a] font-bold">촌장의 정밀 분석</h2>
+            <p class="text-xs text-[#888] mt-1">육안으로 확인된 3가지 변화</p>
+        </div>
+
+        <!-- Point 1 -->
+        <div class="analysis-point">
+            <h3 class="point-title flex items-center">
+                <i class="fas fa-magic text-[#d4af37] mr-2 text-sm"></i>1. 안색 정화 (Tone-up)
+            </h3>
+            <p class="point-desc">
+                <strong>[Before]</strong> 전체적으로 붉은 기가 돌고 탁한 기운(독소)이 얼굴을 덮고 있었습니다.<br>
+                <strong>[After]</strong> 붉은 기가 사라지고 투명하고 맑은 <strong>'상아빛'</strong> 피부로 변했습니다. 장 속 독소와 간의 열이 빠졌다는 가장 확실한 증거입니다.
+            </p>
+        </div>
+
+        <!-- Point 2 -->
+        <div class="analysis-point">
+            <h3 class="point-title flex items-center">
+                <i class="fas fa-compress-arrows-alt text-[#d4af37] mr-2 text-sm"></i>2. 부종 삭제 (Contour)
+            </h3>
+            <p class="point-desc">
+                <strong>[Before]</strong> 눈 밑과 턱 라인에 정체된 수분(부종)으로 인해 라인이 둔탁했습니다.<br>
+                <strong>[After]</strong> 불필요한 수분이 빠지면서 <strong>눈매가 또렷해지고 턱 선이 날렵</strong>하게 정리되었습니다. 림프 순환이 뚫렸다는 신호입니다.
+            </p>
+        </div>
+
+        <!-- Point 3 -->
+        <div class="analysis-point">
+            <h3 class="point-title flex items-center">
+                <i class="fas fa-smile text-[#d4af37] mr-2 text-sm"></i>3. 인상의 변화 (Lifting)
+            </h3>
+            <p class="point-desc">
+                무거웠던 어깨와 목의 독소가 풀리면서, 전체적인 <strong>인상이 편안하고 우아하게</strong> 바뀌셨습니다. 세포가 젊어지니 표정부터 살아나는 것입니다.
+            </p>
+        </div>
+    </section>
+
+    <!-- Motivation for Act 2 -->
+    <section class="px-6 py-12 bg-[#1a0505] text-center text-white fade-in-up" style="animation-delay: 0.6s;">
+        <i class="fas fa-quote-left text-2xl text-[#d4af37] opacity-50 mb-4"></i>
+        <p class="serif-font text-lg leading-relaxed mb-6">
+            "여제님, 놀라지 마세요.<br>
+            이것은 겨우 <span class="text-[#d4af37] font-bold">시작</span>일 뿐입니다."
+        </p>
+        <div class="text-sm text-gray-400 font-light space-y-4 text-justify px-4 leading-7">
+            <p>
+                1막에서 우리는 겉을 감싸고 있던 두꺼운 독소의 막을 걷어냈습니다.
+                이제 드러난 <strong>'진짜 라인'</strong>을 2막에서 본격적으로 조각할 차례입니다.
+            </p>
+            <p>
+                지금부터는 <strong>속도</strong>가 붙습니다.
+                이미 길은 뚫렸고, 세포는 깨어났습니다.
+                2막(해독)이 끝날 때쯤엔, 지금보다 더 놀라운 기적을 만나게 되실 겁니다.
+            </p>
+        </div>
+        
+        <div class="mt-10">
+            <span class="inline-block border border-[#d4af37] text-[#d4af37] px-8 py-3 rounded-full text-xs font-bold tracking-widest shadow-lg shadow-yellow-900/50">NEXT : 2막 심층 해독</span>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 text-center border-t border-[#e5e5e5] bg-white">
+        <p class="serif-font text-[#d4af37] text-sm font-bold">Heart Village Lab</p>
+        <p class="text-[10px] text-gray-400 mt-1">Analysis by Master Ongi</p>
+    </footer>
+
+</body>
+</html>
