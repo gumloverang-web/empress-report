@@ -1,196 +1,337 @@
-<!DOCTYPE html>
+
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>THE EMPRESS : CLINICAL REVIEW</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>채추순 님 VIP Health Report</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Pretendard:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- Premium Fonts: Playfair Display (English/Numbers), Pretendard (Korean Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hb-cream': '#fdfbf7',
+                        'hb-white': '#ffffff',
+                        'hb-green': '#2C5F2D',
+                        'hb-green-light': '#e8f5e9',
+                        'hb-gold': '#D4A373',
+                        'hb-gold-light': '#faedcd',
+                        'hb-orange': '#ff8c00',
+                        'hb-gray': '#868e96',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Pretendard"', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1.5s ease-out forwards',
+                        'slide-up': 'slideUp 1s ease-out forwards',
+                        'float': 'float 4s ease-in-out infinite',
+                        'sunshine': 'sunshine 3s infinite alternate',
+                        'modal-open': 'modalOpen 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'flow-line': 'flowLine 2s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { transform: 'translateY(40px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
+                        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } },
+                        sunshine: { '0%': { opacity: '0.5', transform: 'scale(1)' }, '100%': { opacity: '0.8', transform: 'scale(1.05)' } },
+                        modalOpen: { '0%': { opacity: '0', transform: 'scale(0.95) translateY(20px)' }, '100%': { opacity: '1', transform: 'scale(1) translateY(0)' } },
+                        flowLine: { '0%': { width: '0%', opacity: '0' }, '100%': { width: '100%', opacity: '1' } }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        body {
-            font-family: 'Pretendard', sans-serif;
-            background-color: #fdfbf7;
-            color: #4a4a4a;
-            overflow-x: hidden;
-            background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png");
-        }
-        .serif-font { font-family: 'Nanum Myeongjo', serif; }
-        .eng-font { font-family: 'Cinzel', serif; }
+        body { background-color: #fdfbf7; color: #343a40; overflow-x: hidden; font-family: 'Pretendard', sans-serif; }
         
-        /* Gold Gradient */
-        .gold-text {
-            background: linear-gradient(to right, #b8860b, #d4af37, #fcd34d, #b8860b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shine 4s linear infinite;
-        }
-        @keyframes shine { to { background-position: 200% center; } }
-
-        /* Photo Frame */
-        .comparison-frame {
-            border: 1px solid #d4af37;
-            padding: 15px;
-            background: #fff;
-            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15);
+        /* Bright & Fresh Card with softer, modern shadow */
+        .fresh-card {
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px -15px rgba(44, 95, 45, 0.08);
+            border: 1px solid rgba(44, 95, 45, 0.03);
             position: relative;
-            margin-bottom: 40px;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
         }
-        .comparison-frame::before {
-            content: ''; position: absolute; top: 5px; left: 5px; right: 5px; bottom: 5px;
-            border: 1px solid #fce7f3; pointer-events: none;
-        }
-        .photo-label {
-            background: #0f172a; color: #d4af37;
-            font-size: 10px; padding: 4px 10px; font-weight: bold;
-            display: inline-block; margin-bottom: 8px; font-family: 'Cinzel', serif;
-            letter-spacing: 0.1em;
+        .fresh-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 50px -15px rgba(44, 95, 45, 0.12);
         }
 
-        /* Analysis Points */
-        .analysis-point {
-            border-left: 3px solid #d4af37;
-            padding-left: 15px;
-            margin-bottom: 25px;
+        /* Custom Scroll */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #D4A373; border-radius: 10px; }
+        
+        /* Modal Blur Background */
+        .modal-overlay {
+            background: rgba(253, 251, 247, 0.85); backdrop-filter: blur(12px);
         }
-        .point-title { color: #881337; font-weight: bold; font-family: 'Nanum Myeongjo', serif; font-size: 1.1rem; }
-        .point-desc { font-size: 0.9rem; color: #555; line-height: 1.6; margin-top: 5px; }
+        
+        /* Soft Text Highlight */
+        .text-highlight {
+            background: linear-gradient(120deg, transparent 0%, #faedcd 0%, #faedcd 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 35%;
+            background-position: 0 88%;
+        }
 
-        /* Animation */
-        .fade-in-up { animation: fadeInUp 1.2s ease-out forwards; opacity: 0; }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* Image Styling */
-        .ba-image {
-            width: 100%; height: auto; display: block;
-            border: 1px solid #eee; margin-bottom: 5px;
-            filter: contrast(1.02); /* 사진 선명하게 */
+        /* Connecting dashed line in graph */
+        .dashed-connector {
+            background-image: linear-gradient(to right, #D4A373 50%, transparent 50%);
+            background-size: 10px 2px;
+            background-repeat: repeat-x;
         }
     </style>
 </head>
-<body class="max-w-xl mx-auto min-h-screen bg-[#fffbf0] shadow-2xl border-x border-[#e5e5e5]">
+<body class="antialiased selection:bg-hb-green selection:text-white">
 
-    <!-- Header -->
-    <header class="pt-16 pb-8 px-6 text-center">
-        <div class="fade-in-up">
-            <i class="fas fa-crown text-3xl text-[#d4af37] mb-3"></i>
-            <p class="eng-font text-[#b45309] text-xs font-bold tracking-[0.3em] mb-2 uppercase">Clinical Review Report</p>
-            <h1 class="serif-font text-2xl font-bold text-[#2a0a0a] mb-2">
-                제 1막 : 비움의 기적<br>
-                <span class="gold-text text-3xl">중간 점검 리포트</span>
-            </h1>
-            <div class="w-10 h-[1px] bg-[#d4af37] mx-auto my-6"></div>
-            <p class="text-sm text-[#5d4037]">
-                To. 손경수 여제님<br>
-                "단 7일 만에 일어난 세포의 혁명"
-            </p>
+    <!-- Background Ambience -->
+    <div class="fixed inset-0 bg-[url('https://www.transparenttextures.com/patterns/floral-light.png')] opacity-40 z-[-1]"></div>
+    <div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-hb-gold-light rounded-full blur-[120px] opacity-70 animate-sunshine z-[-1]"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-hb-green-light rounded-full blur-[120px] opacity-70 animate-sunshine z-[-1]" style="animation-delay: 1.5s;"></div>
+
+    <!-- HEADER (Bright Spa Vibe) -->
+    <header class="w-full text-center pt-24 pb-12 px-6 relative z-10 animate-fade-in">
+        <div class="inline-block bg-white px-6 py-2 rounded-full shadow-sm text-hb-green text-[11px] font-bold tracking-[0.2em] uppercase mb-6 border border-hb-green/10">
+            <i class="fas fa-leaf mr-2 opacity-80"></i> Heart Village Wellness
         </div>
+        <h1 class="text-3xl md:text-5xl font-light mb-4 tracking-tight text-gray-800 leading-snug">
+            봄처럼 화사해진,<br>
+            <span class="text-hb-green font-bold">채추순</span> 님의 90일
+        </h1>
+        <p class="text-[15px] font-medium text-hb-gray mt-4">가장 기분 좋은 변화를 축하합니다 💐</p>
     </header>
 
-    <!-- Photo Section (2 Photos) -->
-    <section class="px-6 fade-in-up" style="animation-delay: 0.2s;">
-        
-        <!-- CASE 1 -->
-        <div class="comparison-frame">
-            <div class="flex justify-between items-center mb-2 px-1">
-                <span class="photo-label">CLINICAL CASE 01</span>
-                <span class="text-xs text-[#888] font-serif">정면 변화 (Front View)</span>
+    <main class="max-w-xl mx-auto px-6 pb-32 relative z-20 space-y-12">
+
+        <!-- 1. BEFORE & AFTER (Beautiful Color Frame) -->
+        <section class="fresh-card p-8 animate-slide-up">
+            <div class="text-center mb-8">
+                <p class="font-serif text-hb-gold text-sm tracking-widest mb-1 italic">Beautiful Change</p>
+                <h2 class="text-2xl text-gray-900 font-bold">가장 맑아진 얼굴선</h2>
             </div>
             
-            <!-- [중요] 첫 번째 비교 사진 (파일명: review_photo1.jpg) -->
-            <img src="review_photo1.jpg" onerror="this.src='https://placehold.co/600x600/e2e8f0/888?text=Image+1+Not+Found'" class="ba-image" alt="Before After 1">
-            
-            <p class="text-center text-xs text-[#b45309] mt-3 font-bold bg-[#fff7ed] py-2 rounded">
-                "안색 정화 및 전체적인 붓기 감소 확인"
-            </p>
-        </div>
-
-        <!-- CASE 2 -->
-        <div class="comparison-frame">
-            <div class="flex justify-between items-center mb-2 px-1">
-                <span class="photo-label">CLINICAL CASE 02</span>
-                <span class="text-xs text-[#888] font-serif">측면/디테일 (Detail View)</span>
+            <!-- Bright Picture Frame -->
+            <div class="relative w-full aspect-square bg-white p-4 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.08)] border border-gray-50 transform rotate-1 hover:rotate-0 transition duration-700">
+                <div class="w-full h-full rounded-2xl overflow-hidden relative border border-gray-100">
+                    <!-- Photo (Color!) -->
+                    <img src="chaechusun.png" alt="채추순 님 비포애프터" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/500x500/fdfbf7/2C5F2D?text=[채추순+님+컬러+사진]'">
+                </div>
+                <!-- Cute pin/tape effect -->
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-8 bg-white/90 backdrop-blur-sm shadow-sm border border-gray-100 transform -rotate-2 rounded"></div>
             </div>
             
-            <!-- [중요] 두 번째 비교 사진 (파일명: review_photo2.jpg) -->
-            <img src="review_photo2.jpg" onerror="this.src='https://placehold.co/600x600/e2e8f0/888?text=Image+2+Not+Found'" class="ba-image" alt="Before After 2">
+            <div class="mt-10 text-center px-4">
+                <i class="font-serif text-hb-gold/30 text-4xl mb-3 block">"</i>
+                <p class="text-[15px] text-gray-600 leading-relaxed font-medium break-keep">
+                    불룩했던 윗 뱃살(가스)이 쏙 들어가고,<br>
+                    탁했던 안색과 턱선의 부기가 완벽히 정리되었습니다.<br>
+                    이것은 살이 빠진 게 아니라 <br><span class="text-hb-green font-bold text-highlight text-lg">독소가 빠진 진짜 내 얼굴</span>입니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. MEDICAL DATA (Trendy Gauge Visual) -->
+        <section class="fresh-card p-8 animate-slide-up" style="animation-delay: 0.2s;">
+            <div class="flex flex-col items-center text-center mb-10">
+                <div class="w-16 h-16 bg-green-50/50 rounded-full flex items-center justify-center text-hb-green text-2xl mb-4 shadow-sm border border-green-100/50">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <p class="font-serif text-gray-400 text-xs tracking-widest uppercase mb-2 italic">Clinical Miracle</p>
+                <h2 class="text-2xl font-bold text-gray-900">놀라운 간 수치 변화</h2>
+            </div>
+
+            <!-- TRENDY GRAPH AREA -->
+            <div class="relative w-full h-32 mb-8 bg-gray-50/50 rounded-2xl border border-gray-100 p-4">
+                <!-- Base Track -->
+                <div class="absolute top-[60%] left-6 right-6 h-2.5 bg-gray-200 rounded-full -translate-y-1/2 shadow-inner"></div>
+                <!-- Safe Zone Indicator (Green) -->
+                <div class="absolute top-[60%] left-6 w-[25%] h-2.5 bg-green-200 rounded-l-full -translate-y-1/2"></div>
+                
+                <!-- Animated Connector Line -->
+                <div class="absolute top-[60%] left-[30%] right-[15%] h-2.5 -translate-y-1/2 overflow-hidden">
+                    <div class="w-full h-full bg-gradient-to-l from-red-300 to-hb-green rounded-full opacity-80"></div>
+                </div>
+
+                <!-- Past Marker (160) -->
+                <div class="absolute top-[60%] right-[15%] -translate-y-1/2 translate-x-1/2 flex flex-col items-center">
+                    <span class="text-[10px] text-red-400 font-bold mb-1 tracking-wider">3개월 전</span>
+                    <div class="w-4 h-4 bg-red-400 rounded-full border-[3px] border-white shadow-sm z-10"></div>
+                    <span class="font-serif text-xl font-bold text-red-400 line-through mt-2">160</span>
+                </div>
+
+                <!-- Current Marker (60) - Main Focus -->
+                <div class="absolute top-[60%] left-[30%] -translate-y-1/2 -translate-x-1/2 flex flex-col items-center z-20">
+                    <span class="text-xs text-hb-green font-bold mb-1 tracking-wider animate-bounce bg-green-100 px-2 py-0.5 rounded-full">현재</span>
+                    <div class="w-7 h-7 bg-hb-green rounded-full border-[4px] border-white shadow-lg flex items-center justify-center relative">
+                        <div class="absolute inset-0 rounded-full bg-hb-green animate-ping opacity-40"></div>
+                        <div class="w-2 h-2 bg-white rounded-full"></div>
+                    </div>
+                    <span class="font-serif text-3xl font-black text-hb-green mt-1 drop-shadow-sm">60<span class="font-sans text-[11px] font-medium ml-1 text-hb-green">대 진입!</span></span>
+                </div>
+                
+                <!-- Normal Value Target -->
+                <div class="absolute top-[60%] left-6 -translate-y-1/2 flex flex-col items-start pl-2 opacity-50">
+                    <div class="w-0.5 h-3 bg-gray-400 mb-1"></div>
+                    <span class="text-[10px] text-gray-500 font-bold">정상(40)</span>
+                </div>
+            </div>
+            <!-- END GRAPH AREA -->
+
+            <div class="bg-hb-green-light/30 p-6 rounded-2xl border border-green-100">
+                <h4 class="text-hb-green font-bold text-[15px] mb-3 flex items-center"><i class="fas fa-seedling mr-2"></i>어떻게 가능했을까요?</h4>
+                <p class="text-[14px] text-gray-700 leading-relaxed break-keep">
+                    그동안 장 속에 <strong>가스(똥독)</strong>가 꽉 차 그 쓰레기가 간으로 넘쳐흘렀고, 간이 무리해서 과로(160)를 했던 것입니다.<br><br>
+                    <strong>[시원짱]</strong>으로 장 가스를 빼내고, <strong>[설렘돔]</strong>으로 체온을 올리니 간으로 가는 쓰레기가 줄어들어 간이 스스로 휴식과 회복을 취하게 되었습니다! 🎉
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. NEXT STEP (Vitamon Fresh Vibes) -->
+        <section class="fresh-card p-8 animate-slide-up" style="animation-delay: 0.4s;">
+            <div class="flex flex-col items-center text-center mb-8">
+                <div class="w-16 h-16 bg-orange-50/80 rounded-full flex items-center justify-center text-hb-orange text-3xl mb-4 shadow-sm border border-orange-100/50">
+                    <i class="fas fa-lemon"></i>
+                </div>
+                <p class="font-serif text-gray-400 text-xs tracking-widest uppercase mb-2 italic">Next Step</p>
+                <h2 class="text-2xl font-bold text-gray-900">비타몬 12,000mg의 마법</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="p-6 bg-white rounded-2xl border border-orange-100 shadow-[0_4px_20px_rgba(255,140,0,0.05)] relative overflow-hidden group">
+                    <div class="absolute right-0 top-0 w-24 h-24 bg-orange-50 rounded-bl-full flex items-start justify-end p-5 text-orange-200 text-4xl group-hover:scale-110 transition"><i class="fas fa-question-circle"></i></div>
+                    <p class="text-gray-900 text-[15px] font-bold mb-3 relative z-10">왜 드셔야 할까요?</p>
+                    <p class="text-[14px] text-gray-600 leading-relaxed relative z-10 break-keep">
+                        가스는 빠졌지만 변이 시원하지 않은 이유는 장벽에 딱 붙은 <strong>유해균(곰팡이)</strong> 때문입니다. 비타민C를 폭포수처럼 부어 유해균이 살 수 없는 환경을 만들어야 합니다.
+                    </p>
+                </div>
+                <div class="p-6 bg-orange-50/50 rounded-2xl border border-orange-200/50">
+                    <p class="text-hb-orange text-[15px] font-bold mb-2 flex items-center"><i class="fas fa-bullhorn mr-2"></i>미리 아는 명현 반응</p>
+                    <p class="text-[14px] text-gray-700 leading-relaxed font-medium break-keep">
+                        드시고 나서 <strong>방귀 냄새가 독해진다면 대성공</strong>입니다! 유해균과 찌꺼기가 완벽하게 소각되고 있다는 기분 좋은 증거니까요.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. THE INVITATION (Bright & Welcoming) -->
+        <section class="relative py-14 text-center animate-slide-up bg-white rounded-[32px] shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-gray-100 overflow-hidden" style="animation-delay: 0.6s;">
+            <!-- Decor -->
+            <div class="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-r from-hb-gold to-hb-green"></div>
             
-            <p class="text-center text-xs text-[#b45309] mt-3 font-bold bg-[#fff7ed] py-2 rounded">
-                "턱 라인 리프팅 및 눈매 또렷함 확인"
+            <p class="font-serif text-hb-gold text-xs tracking-widest uppercase mb-4 mt-2 italic">The Ultimate Destination</p>
+            <h2 class="text-2xl md:text-3xl text-gray-900 mb-5 leading-snug font-bold">
+                추순 님, 이제<br>
+                <span class="font-serif text-5xl text-hb-green mt-2 block">70% <span class="text-2xl font-sans text-gray-800">완성되었습니다!</span></span>
+            </h2>
+            <p class="text-[15px] text-gray-500 font-medium leading-relaxed mb-10 px-8 break-keep">
+                돔 관리와 비타몬으로 아주 튼튼한 기초 공사가 끝났습니다.<br>
+                10년 전의 화사한 모습으로 완전히 돌아가는<br>
+                <strong class="text-hb-gold text-lg border-b border-hb-gold/30 pb-0.5">마지막 30%의 열쇠</strong>를 쥐여드릴게요.
             </p>
-        </div>
+            
+            <!-- Pleasant Button -->
+            <div class="px-8">
+                <button onclick="openSecretModal()" class="w-full relative group bg-hb-green text-white py-5 rounded-2xl font-bold shadow-[0_10px_30px_rgba(44,95,45,0.3)] hover:shadow-[0_15px_40px_rgba(44,95,45,0.4)] transition-all duration-300 transform hover:-translate-y-1 overflow-hidden">
+                    <div class="absolute inset-0 w-full h-full bg-white/20 transform -translate-x-full skew-x-12 group-hover:animate-flow-line"></div>
+                    <span class="relative z-10 flex items-center justify-center gap-2 text-lg">
+                        <i class="fas fa-gift text-hb-gold-light text-xl"></i> 마지막 30%의 선물 확인하기
+                    </span>
+                </button>
+            </div>
+        </section>
 
-    </section>
+    </main>
 
-    <!-- Analysis Section -->
-    <section class="px-6 py-8 bg-white fade-in-up" style="animation-delay: 0.4s;">
-        <div class="text-center mb-10">
-            <h2 class="serif-font text-xl text-[#2a0a0a] font-bold">촌장의 정밀 분석</h2>
-            <p class="text-xs text-[#888] mt-1">육안으로 확인된 3가지 변화</p>
-        </div>
-
-        <!-- Point 1 -->
-        <div class="analysis-point">
-            <h3 class="point-title flex items-center">
-                <i class="fas fa-magic text-[#d4af37] mr-2 text-sm"></i>1. 안색 정화 (Tone-up)
-            </h3>
-            <p class="point-desc">
-                <strong>[Before]</strong> 전체적으로 붉은 기가 돌고 탁한 기운(독소)이 얼굴을 덮고 있었습니다.<br>
-                <strong>[After]</strong> 붉은 기가 사라지고 투명하고 맑은 <strong>'상아빛'</strong> 피부로 변했습니다. 장 속 독소와 간의 열이 빠졌다는 가장 확실한 증거입니다.
-            </p>
-        </div>
-
-        <!-- Point 2 -->
-        <div class="analysis-point">
-            <h3 class="point-title flex items-center">
-                <i class="fas fa-compress-arrows-alt text-[#d4af37] mr-2 text-sm"></i>2. 부종 삭제 (Contour)
-            </h3>
-            <p class="point-desc">
-                <strong>[Before]</strong> 눈 밑과 턱 라인에 정체된 수분(부종)으로 인해 라인이 둔탁했습니다.<br>
-                <strong>[After]</strong> 불필요한 수분이 빠지면서 <strong>눈매가 또렷해지고 턱 선이 날렵</strong>하게 정리되었습니다. 림프 순환이 뚫렸다는 신호입니다.
-            </p>
-        </div>
-
-        <!-- Point 3 -->
-        <div class="analysis-point">
-            <h3 class="point-title flex items-center">
-                <i class="fas fa-smile text-[#d4af37] mr-2 text-sm"></i>3. 인상의 변화 (Lifting)
-            </h3>
-            <p class="point-desc">
-                무거웠던 어깨와 목의 독소가 풀리면서, 전체적인 <strong>인상이 편안하고 우아하게</strong> 바뀌셨습니다. 세포가 젊어지니 표정부터 살아나는 것입니다.
-            </p>
-        </div>
-    </section>
-
-    <!-- Motivation for Act 2 -->
-    <section class="px-6 py-12 bg-[#1a0505] text-center text-white fade-in-up" style="animation-delay: 0.6s;">
-        <i class="fas fa-quote-left text-2xl text-[#d4af37] opacity-50 mb-4"></i>
-        <p class="serif-font text-lg leading-relaxed mb-6">
-            "여제님, 놀라지 마세요.<br>
-            이것은 겨우 <span class="text-[#d4af37] font-bold">시작</span>일 뿐입니다."
-        </p>
-        <div class="text-sm text-gray-400 font-light space-y-4 text-justify px-4 leading-7">
-            <p>
-                1막에서 우리는 겉을 감싸고 있던 두꺼운 독소의 막을 걷어냈습니다.
-                이제 드러난 <strong>'진짜 라인'</strong>을 2막에서 본격적으로 조각할 차례입니다.
-            </p>
-            <p>
-                지금부터는 <strong>속도</strong>가 붙습니다.
-                이미 길은 뚫렸고, 세포는 깨어났습니다.
-                2막(해독)이 끝날 때쯤엔, 지금보다 더 놀라운 기적을 만나게 되실 겁니다.
-            </p>
-        </div>
-        
-        <div class="mt-10">
-            <span class="inline-block border border-[#d4af37] text-[#d4af37] px-8 py-3 rounded-full text-xs font-bold tracking-widest shadow-lg shadow-yellow-900/50">NEXT : 2막 심층 해독</span>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-10 text-center border-t border-[#e5e5e5] bg-white">
-        <p class="serif-font text-[#d4af37] text-sm font-bold">Heart Village Lab</p>
-        <p class="text-[10px] text-gray-400 mt-1">Analysis by Master Ongi</p>
+    <!-- FOOTER -->
+    <footer class="w-full text-center pb-16 pt-8 relative z-10">
+        <p class="font-serif text-4xl text-hb-green/20 mb-3 italic">Beautiful Spring</p>
+        <p class="text-xs font-bold tracking-[0.2em] text-hb-gray uppercase">Health Concierge · 사랑대표</p>
     </footer>
 
+    <!-- ========================================== -->
+    <!-- SECRET MODAL (Warm & Elegant Invitation)   -->
+    <!-- ========================================== -->
+    <div id="secret-modal" class="fixed inset-0 z-50 modal-overlay hidden items-center justify-center p-5">
+        <!-- Close Button Area -->
+        <div class="absolute inset-0 cursor-pointer" onclick="closeSecretModal()"></div>
+        
+        <!-- Elegant Card Design -->
+        <div class="relative w-full max-w-md bg-white border border-hb-gold/20 shadow-[0_30px_60px_rgba(0,0,0,0.15)] rounded-[32px] p-8 md:p-10 animate-modal-open z-10 overflow-hidden">
+            <!-- Background Floral element -->
+            <div class="absolute -right-12 -top-12 text-9xl text-hb-green-light opacity-60 pointer-events-none transform rotate-12"><i class="fas fa-seedling"></i></div>
+
+            <button onclick="closeSecretModal()" class="absolute top-6 right-6 text-gray-400 hover:text-hb-green transition w-8 h-8 bg-gray-50 rounded-full flex items-center justify-center"><i class="fas fa-times"></i></button>
+            
+            <div class="text-center mb-8 relative z-10 pt-4">
+                <div class="w-16 h-16 mx-auto bg-hb-gold-light/50 text-hb-gold rounded-full flex items-center justify-center text-3xl mb-5 shadow-sm border border-hb-gold/20">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h3 class="text-2xl text-gray-900 font-bold mb-2">여왕의 르네상스</h3>
+                <p class="font-serif text-[11px] text-hb-gold tracking-[0.2em] uppercase italic">18 Days Full Restoration</p>
+            </div>
+
+            <div class="bg-gray-50/80 rounded-2xl p-6 mb-8 text-center relative z-10 border border-gray-100">
+                <p class="text-[14px] text-gray-600 leading-relaxed font-medium break-keep">
+                    "추순 님! 지금 하시는 돔 관리 꾸준히 받으시면서 가져가신 비타몬만 잘 챙겨 드셔도 충분히 훌륭합니다."
+                </p>
+                <div class="w-12 h-px bg-gray-300 mx-auto my-5"></div>
+                <p class="text-[14px] text-gray-600 leading-relaxed font-medium break-keep">
+                    다만, <strong>'아, 내 몸을 진짜 100% 완벽하게 한 번 싹 고쳐보고 싶다!'</strong> 라는 마음이 드실 때 언제든 저 사랑대표에게 편하게 말씀해 주세요. ^^
+                </p>
+                <p class="text-[16px] text-hb-green leading-relaxed font-bold mt-6 break-keep">
+                    제가 완벽한 여왕으로 만들어 드릴<br>모든 준비를 하고 있겠습니다! 💐
+                </p>
+            </div>
+
+            <button onclick="closeSecretModal()" class="w-full bg-hb-green text-white py-4 rounded-xl font-bold text-[15px] tracking-widest hover:bg-hb-dark transition shadow-lg relative z-10">
+                초대장 덮기
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Confetti & Progress Bar Animation on Load
+        window.onload = function() {
+            // Bright & Happy Confetti
+            setTimeout(() => {
+                var duration = 3 * 1000;
+                var animationEnd = Date.now() + duration;
+                var defaults = { startVelocity: 25, spread: 360, ticks: 60, zIndex: 100 };
+                var colors = ['#2C5F2D', '#D4A373', '#ff8c00', '#ff9ff3']; // Spring colors
+
+                var interval = setInterval(function() {
+                    var timeLeft = animationEnd - Date.now();
+                    if (timeLeft <= 0) { return clearInterval(interval); }
+                    var particleCount = 40 * (timeLeft / duration);
+                    confetti(Object.assign({}, defaults, { particleCount, colors: colors, origin: { x: Math.random(), y: Math.random() - 0.2 } }));
+                }, 250);
+            }, 500);
+        };
+
+        // Modal Logic
+        function openSecretModal() {
+            const modal = document.getElementById('secret-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSecretModal() {
+            const modal = document.getElementById('secret-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
 </body>
 </html>
