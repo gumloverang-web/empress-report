@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👑 윤지원 여왕님을 위한 더 엠프레스 가이드</title>
+    
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                        serif: ['"Noto Serif KR"', 'serif'],
+                        eng: ['"Cormorant Garamond"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#FCFAF8',  /* Ultra clean warm white for negative space */
+                            100: '#F4EFEA',
+                            200: '#E6DED5',
+                            300: '#D4C6B3',
+                            400: '#BAA382', 
+                            500: '#A3875F', /* Muted sophisticated gold */
+                            600: '#8A6D46',
+                            700: '#695130',
+                            800: '#4A3920',
+                            900: '#2A2011', /* Deep espresso */
+                        },
+                        spring: {
+                            50: '#FFF5F5',
+                            100: '#FFE5E5',
+                            200: '#FFD1D1',
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(163, 135, 95, 0.1)',
+                        'floating': '0 20px 40px -10px rgba(163, 135, 95, 0.2)',
+                        'inner-light': 'inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -1px 1px rgba(0, 0, 0, 0.05)',
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'blob': 'blob 10s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { background-color: #FCFAF8; color: #2A2011; overflow-x: hidden; }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #BAA382; border-radius: 10px; }
+        
+        .accordion-grid { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .accordion-grid.open { grid-template-rows: 1fr; }
+        .accordion-inner { overflow: hidden; }
+        
+        .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* 3D Glassmorphism Styles for Lower Sections */
+        .glass-3d {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(252, 250, 248, 0.5) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 1);
+            border-bottom: 1px solid rgba(230, 222, 213, 0.5);
+            border-right: 1px solid rgba(230, 222, 213, 0.5);
+            box-shadow: 0 15px 35px rgba(163, 135, 95, 0.08), inset 0 2px 5px rgba(255, 255, 255, 0.8);
+        }
+        
+        .glass-orb {
+            background: radial-gradient(110% 110% at 20% 20%, rgba(255, 255, 255, 0.95) 0%, rgba(244, 239, 234, 0.8) 50%, rgba(212, 198, 179, 0.4) 100%);
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.03), inset 5px 5px 15px rgba(255,255,255,0.9), 0 10px 20px rgba(163, 135, 95, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-200 selection:text-brand-900 pb-24">
+
+    <!-- 1. Minimalist Editorial Hero Section (여백의 미 극대화) -->
+    <header class="relative pt-32 pb-32 min-h-[90vh] flex flex-col justify-center items-center bg-brand-50 overflow-hidden">
+        
+        <!-- Elegant Background Typography Accent -->
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none opacity-[0.03] select-none z-0">
+            <span class="font-eng italic text-[15vw] leading-none whitespace-nowrap">The Empress</span>
+        </div>
+
+        <!-- Subtle ambient blob at the bottom for 3D Bento to refract -->
+        <div class="absolute bottom-[-20%] left-1/2 transform -translate-x-1/2 w-[70vw] h-[70vw] bg-gradient-to-tr from-brand-200/50 to-spring-100/40 rounded-full mix-blend-multiply filter blur-[80px] animate-blob pointer-events-none z-0"></div>
+
+        <div class="relative z-10 w-full max-w-5xl mx-auto px-6 flex flex-col items-center text-center reveal active">
+            
+            <!-- Delicate Top Label -->
+            <div class="mb-12 flex flex-col items-center">
+                <i class="fa-solid fa-crown text-brand-400 text-[11px] mb-4 opacity-80"></i>
+                <span class="font-sans text-[9px] tracking-[0.4em] text-brand-600 border-b border-brand-200 pb-2 uppercase">Heart Village Private Care</span>
+            </div>
+            
+            <!-- Editorial Typography -->
+            <h1 class="text-[2.5rem] md:text-6xl lg:text-7xl font-serif font-medium text-brand-900 leading-[1.25] mb-16 tracking-tight">
+                <span class="block text-sm md:text-xl font-sans font-normal tracking-[0.2em] text-brand-500 mb-6 uppercase">For Yoon Ji-won</span>
+                윤지원 여왕님을 위한<br>
+                더 엠프레스 가이드
+            </h1>
+            
+            <!-- Minimalist Quote Area -->
+            <div class="max-w-2xl mx-auto relative px-8 py-10 border-t border-b border-brand-200 bg-white/20 backdrop-blur-sm">
+                <p class="text-[16px] md:text-[20px] leading-[1.8] text-brand-800 font-serif mb-8 text-justify" style="text-align-last: center;">
+                    "여왕님의 예민함과 섬세함은 세상을 아름답게 보는 고귀한 기질입니다. 하트빌리지가 그 세포들이 가장 편안하게 숨 쉴 수 있도록, 완벽한 재생의 기적을 선사하겠습니다."
+                </p>
+                <p class="text-[13px] leading-relaxed text-brand-600 font-sans font-light tracking-wide">
+                    질병으로 확진 받기 전, 내 몸에 쓰는 것은 가장 완벽한 <strong class="font-medium text-brand-900">투자</strong>입니다.<br>
+                    3막을 완주하시면 몰라보게 가벼워지는 경이로운 변화를 경험하시게 될 것입니다.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. 3D Trendy Bento Menu (반전 매력 - 입체감) -->
+    <section class="relative z-30 max-w-5xl mx-auto px-6 -mt-16 mb-24 reveal">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
+            
+            <!-- Bento Card 1 -->
+            <button onclick="openAccordionAndScroll('acc-1')" class="glass-3d p-6 md:p-8 rounded-[2rem] hover:-translate-y-2 hover:shadow-floating transition-all duration-400 flex flex-col items-center justify-center group overflow-hidden relative">
+                <div class="w-14 h-14 glass-orb rounded-full flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-400">
+                    <i class="fa-solid fa-microscope text-xl text-brand-600"></i>
+                </div>
+                <span class="text-[12px] font-bold tracking-[0.1em] text-brand-900 uppercase">망진 분석</span>
+            </button>
+            
+            <!-- Bento Card 2 -->
+            <button onclick="openAccordionAndScroll('acc-3')" class="glass-3d p-6 md:p-8 rounded-[2rem] hover:-translate-y-2 hover:shadow-floating transition-all duration-400 flex flex-col items-center justify-center group overflow-hidden relative">
+                <div class="w-14 h-14 glass-orb rounded-full flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-400">
+                    <i class="fa-solid fa-leaf text-xl text-rose-400"></i>
+                </div>
+                <span class="text-[12px] font-bold tracking-[0.1em] text-brand-900 uppercase">식습관 솔루션</span>
+            </button>
+
+            <!-- Bento Card 3 -->
+            <button onclick="openAccordionAndScroll('acc-5')" class="glass-3d p-6 md:p-8 rounded-[2rem] hover:-translate-y-2 hover:shadow-floating transition-all duration-400 flex flex-col items-center justify-center group overflow-hidden relative">
+                <div class="w-14 h-14 glass-orb rounded-full flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-400">
+                    <i class="fa-regular fa-gem text-xl text-brand-600"></i>
+                </div>
+                <span class="text-[12px] font-bold tracking-[0.1em] text-brand-900 uppercase">보석 라인업</span>
+            </button>
+
+            <!-- Bento Card 4 -->
+            <button onclick="openAccordionAndScroll('acc-6')" class="glass-3d p-6 md:p-8 rounded-[2rem] hover:-translate-y-2 hover:shadow-floating transition-all duration-400 flex flex-col items-center justify-center group overflow-hidden relative bg-brand-900/5">
+                <div class="w-14 h-14 bg-gradient-to-br from-brand-800 to-brand-600 rounded-full flex items-center justify-center mb-5 shadow-inner-light group-hover:scale-110 transition-transform duration-400">
+                    <i class="fa-solid fa-clipboard-list text-xl text-white"></i>
+                </div>
+                <span class="text-[12px] font-bold tracking-[0.1em] text-brand-900 uppercase">실전 레시피</span>
+            </button>
+
+        </div>
+        <div class="flex justify-center mt-10">
+            <button onclick="toggleAllAccordions()" id="toggleAllBtn" class="text-[11px] font-bold tracking-[0.1em] text-brand-500 hover:text-brand-800 transition-colors flex items-center bg-white/60 backdrop-blur-md px-6 py-3 rounded-full border border-brand-200 shadow-sm uppercase">
+                전체 내용 펼쳐보기 <i class="fa-solid fa-angles-down ml-2"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- 3. Main Content (3D Accordions & Tabs) -->
+    <main class="max-w-4xl mx-auto px-4 md:px-6 space-y-6">
+
+        <!-- Accordion 1: 망진 결과 -->
+        <div id="acc-1" class="accordion-item bg-white rounded-[2rem] shadow-sm border border-brand-100 overflow-hidden reveal glass-3d">
+            <button onclick="toggleAccordion('acc-1')" class="w-full px-6 md:px-8 py-6 flex items-center justify-between hover:bg-brand-50/50 transition-colors">
+                <div class="flex items-center text-left">
+                    <span class="font-eng italic text-2xl text-brand-400 mr-4">01</span>
+                    <h2 class="text-lg md:text-xl font-bold text-brand-900 font-serif">원장님 망진(望診) 및 홍채 분석 결과</h2>
+                </div>
+                <i class="fa-solid fa-chevron-down text-brand-400 transition-transform duration-300 accordion-icon"></i>
+            </button>
+            <div class="accordion-grid open">
+                <div class="accordion-inner">
+                    <div class="px-6 md:px-8 pb-8 pt-2 border-t border-brand-100/50">
+                        <p class="text-[15px] text-brand-800 mb-8 leading-relaxed font-medium bg-brand-50/50 p-4 rounded-xl">
+                            윤지원 여왕님의 현재 신체 상태는 유전적 기질, 오랜 식습관, 그리고 무엇보다 고도의 섬세함에서 오는 감정적 스트레스가 결합하여 전반적인 세포와 건강의 레벨이 저하되어 있는 상태입니다.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-brand-50">
+                                <h3 class="text-base font-bold text-brand-900 mb-3 flex items-center"><div class="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center mr-3"><i class="fa-solid fa-bone text-brand-600 text-sm"></i></div> ① 신체 부위별 약점 및 순환 저하</h3>
+                                <ul class="space-y-2 text-sm text-brand-700 leading-relaxed pl-11">
+                                    <li><strong class="text-brand-900">관절 및 근골격계:</strong> 손목이 약해 터널증후군이 발생하기 쉬운 환경이며, 일자목(경추)과 허리, 환도, 고관절 부위의 경직과 불편함이 관찰됩니다.</li>
+                                    <li><strong class="text-brand-900">심장 및 체온:</strong> 손톱의 반달 모양이 보이지 않는 것으로 보아 심장 기능이 약해져 있으며, 이로 인해 전반적인 체온이 매우 차가운 냉성 체질입니다.</li>
+                                    <li><strong class="text-brand-900">피부:</strong> 피부가 스스로 호흡을 원활하게 하지 못해 독소가 뾰루지(트러블)의 형태로 밖으로 배출되기 쉬운 상태입니다.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-brand-50">
+                                <h3 class="text-base font-bold text-brand-900 mb-3 flex items-center"><div class="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center mr-3"><i class="fa-solid fa-stomach text-brand-600 text-sm"></i></div> ② 소화기 및 장(Gut) 건강 저하</h3>
+                                <ul class="space-y-2 text-sm text-brand-700 leading-relaxed pl-11">
+                                    <li><strong class="text-brand-900">위 및 담낭 기능 저하:</strong> 위장과 담낭의 기능이 떨어져 기름진 음식을 제대로 소화하지 못합니다. 소화되지 못한 음식물은 장에서 부패하여 유해균의 먹이가 됩니다.</li>
+                                    <li><strong class="text-brand-900">위축성 위염 및 영양 결핍:</strong> 위축성 위염과 위 기능 저하로 인해 필수 영양소인 철분 흡수가 방해를 받습니다. 이는 체내 산소 부족을 야기하고, 기립성 빈혈, 어지럼증, 두통, 불면증의 직접적인 원인이 됩니다.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-brand-50">
+                                <h3 class="text-base font-bold text-brand-900 mb-3 flex items-center"><div class="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center mr-3"><i class="fa-solid fa-brain text-brand-600 text-sm"></i></div> ③ 심리적/신경적 에너지 고갈</h3>
+                                <ul class="space-y-2 text-sm text-brand-700 leading-relaxed pl-11">
+                                    <li>감정선이 매우 예민하고 여려 대인관계에서 상처를 잘 받으시며, 일어나지 않은 일까지 미리 걱정하는 섬세한 성향이십니다.</li>
+                                    <li>이러한 과도한 생각과 스트레스는 뇌에서 엄청난 양의 산소와 에너지를 소모하게 만들어, 육체를 더욱 빠르고 깊게 피로하게 만듭니다.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-brand-50">
+                                <h3 class="text-base font-bold text-brand-900 mb-3 flex items-center"><div class="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center mr-3"><i class="fa-solid fa-eye text-brand-600 text-sm"></i></div> ④ 혈관 및 독소 상태 (홍채 분석)</h3>
+                                <ul class="space-y-2 text-sm text-brand-700 leading-relaxed pl-11">
+                                    <li><strong class="text-brand-900">만성 염증:</strong> 신장과 직장에 만성 염증(충혈) 반응이 관찰됩니다.</li>
+                                    <li><strong class="text-brand-900">독소의 역류:</strong> 차가운 장에서 부패한 가스와 독소(똥독)가 혈관을 타고 역류하여 뇌, 간, 골반 등 전신으로 퍼져나가고 있습니다.</li>
+                                    <li><strong class="text-brand-900">마른 부종과 칼슘 고갈:</strong> 탄수화물 중독 성향으로 인해 정맥에 중성지방(플라크)이 쌓여 있으며, 체내 산성화를 막기 위해 뼈의 칼슘을 끌어다 써 치아의 마모가 빠르게 진행 중입니다. 이 모든 순환 장애의 결과로, 얼굴이 본래의 아름다운 크기보다 부어 있는 <strong class="bg-brand-200/50 px-1 rounded text-brand-900">'마른 부종'</strong> 상태에 놓여 있습니다.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accordion 2: 치유 가이드 및 원리 -->
+        <div id="acc-2" class="accordion-item bg-white rounded-[2rem] shadow-sm border border-brand-100 overflow-hidden reveal glass-3d">
+            <button onclick="toggleAccordion('acc-2')" class="w-full px-6 md:px-8 py-6 flex items-center justify-between hover:bg-brand-50/50 transition-colors">
+                <div class="flex items-center text-left">
+                    <span class="font-eng italic text-2xl text-brand-400 mr-4">02</span>
+                    <h2 class="text-lg md:text-xl font-bold text-brand-900 font-serif">[더 엠프레스 패키지] 치유 가이드 및 원리</h2>
+                </div>
+                <i class="fa-solid fa-chevron-down text-brand-400 transition-transform duration-300 accordion-icon"></i>
+            </button>
+            <div class="accordion-grid">
+                <div class="accordion-inner">
+                    <div class="px-6 md:px-8 pb-8 pt-2 border-t border-brand-100/50">
+                        <p class="text-[15px] text-brand-800 mb-8 leading-relaxed font-medium bg-brand-50/50 p-4 rounded-xl">
+                            윤지원님, 잦은 소화불량과 두통, 그리고 붓기로 그동안 많이 힘드셨지요. 고객님의 신체적 약점인 <strong class="text-brand-900">'차가운 몸'</strong>과 <strong class="text-brand-900">'장내 독소'</strong>를 근본적으로 해결해 줄 치유 원리와 차별점을 안내해 드립니다.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <!-- 차별점 -->
+                            <div class="bg-white border border-brand-100 rounded-2xl p-5 shadow-sm">
+                                <h3 class="text-base font-bold text-brand-900 mb-3 flex items-center"><i class="fa-solid fa-lightbulb text-brand-400 mr-2"></i> 우리만의 완벽한 차별점 : "태우지 않고 버리게 합니다"</h3>
+                                <p class="text-sm text-brand-700 mb-3">일반적인 다이어트나 디톡스는 과도한 운동이나 굶기를 통해 억지로 체지방을 '태우려' 합니다. 하지만 쓰레기가 가득 찬 아궁이(몸)에 불을 지피면 독한 일산화탄소(연탄가스)가 나와 온몸의 세포를 병들게 하고 주름과 탈모를 유발합니다.</p>
+                                <ul class="text-sm text-brand-800 space-y-1 list-disc list-inside ml-1">
+                                    <li><strong class="text-brand-900">자연의 이치를 따르는 건강법:</strong> 인위적으로 몸을 혹사시키는 부자연스러운 방법이 아닙니다.</li>
+                                    <li><strong class="text-brand-900">쓰레기는 버리는 대상입니다:</strong> 힘들게 태우는 대신, 몸이 스스로 알아서 '버리게' 만듭니다.</li>
+                                    <li><strong class="text-brand-900">건강해지면 살과 붓기는 저절로 빠집니다:</strong> 속 건강이 좋아져야 겉모습이 아름다워집니다.</li>
+                                </ul>
+                            </div>
+                            
+                            <!-- 핵심 원리 -->
+                            <div class="bg-white border border-brand-100 rounded-2xl p-5 shadow-sm">
+                                <h3 class="text-base font-bold text-brand-900 mb-3 flex items-center"><i class="fa-solid fa-sun text-brand-400 mr-2"></i> 핵심 치유 원리 : "나그네의 옷을 벗기는 따뜻한 햇볕의 기적"</h3>
+                                <p class="text-sm text-brand-700 mb-3">윤지원님의 가장 큰 약점은 위장과 배가 차가운 '복부 냉기'입니다. 장이 차가워지면 체액의 통로가 끈적하게 막히게 됩니다.</p>
+                                <ul class="text-sm text-brand-800 space-y-1 list-disc list-inside ml-1">
+                                    <li><strong class="text-brand-900">태양과 바람의 원리:</strong> 뱃속에 따뜻한 온기(태양)를 채워주면, 몸이 스스로 지방 옷을 벗어 던지고 독소를 막 버리기 시작합니다.</li>
+                                    <li><strong class="text-brand-900">해독의 주체는 '내 몸의 세포'입니다:</strong> 백혈구, 리소좀, 효소들이 가장 활발하게 일할 수 있는 '온도'와 '환경'을 만듭니다.</li>
+                                </ul>
+                            </div>
+
+                            <!-- 천일염 -->
+                            <div class="glass-orb p-6 rounded-2xl relative overflow-hidden border border-white/60">
+                                <h3 class="text-base font-bold text-brand-900 mb-3 flex items-center relative z-10"><i class="fa-solid fa-cubes-stacked text-brand-600 mr-2"></i> 생명의 근원, 천일염의 기적</h3>
+                                <p class="text-sm text-brand-800 leading-relaxed mb-2 relative z-10">천일염은 우리 몸에서 끊임없이 소모되고 부족할 수밖에 없는 물질인 종합 미네랄을 채워주는 가장 완벽한 공급원이기 때문입니다.</p>
+                                <p class="text-sm text-brand-800 leading-relaxed mb-2 relative z-10">과도한 3대 영양소 섭취는 체액을 끈적하게 만들어 통로를 막고, 복부를 차갑게 만들어 장 건강을 악화시킵니다. 이때 자연 그대로의 <strong class="text-brand-900 font-bold bg-white/50 px-1 rounded">'천일염'</strong>을 섭취하면, 끈적해진 피를 맑게 정화하고 막힌 통로를 열어줍니다.</p>
+                                <p class="text-sm text-brand-800 leading-relaxed relative z-10">통로가 열려 장이 따뜻해지면 유익균이 활성화되어 우리 몸에 필요한 호르몬의 65~95%를 장에서 스스로 합성해 냅니다. 결과적으로 세포 속 효소들이 활발하게 일할 수 있는 완벽한 환경을 만들어 주며, 만병의 근원인 부패 독소를 배출하게 만듭니다.</p>
+                            </div>
+
+                            <!-- 단계별 변화 -->
+                            <div>
+                                <h3 class="text-base font-bold text-brand-900 mb-4 text-center mt-8">🌊 치유의 단계별 작용과 극적인 변화</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div class="bg-white border border-brand-100 p-5 rounded-2xl shadow-sm text-center hover:-translate-y-1 transition-transform">
+                                        <div class="w-10 h-10 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-3">1</div>
+                                        <div class="font-bold text-[15px] text-brand-900 mb-2">막힌 통로 뚫기</div>
+                                        <p class="text-[13px] text-brand-700 leading-relaxed">고농축 미네랄과 천일염을 섭취하여 끈적한 피를 맑게 하고 순환 통로를 엽니다.</p>
+                                    </div>
+                                    <div class="bg-white border border-brand-100 p-5 rounded-2xl shadow-sm text-center hover:-translate-y-1 transition-transform">
+                                        <div class="w-10 h-10 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-3">2</div>
+                                        <div class="font-bold text-[15px] text-brand-900 mb-2">'똥독' 배출 및 정상화</div>
+                                        <p class="text-[13px] text-brand-700 leading-relaxed">장을 따뜻하게 비워내어 호르몬(도파민 등)을 정상 합성, 우울감과 불면증이 사라집니다.</p>
+                                    </div>
+                                    <div class="bg-white border border-brand-100 p-5 rounded-2xl shadow-sm text-center hover:-translate-y-1 transition-transform">
+                                        <div class="w-10 h-10 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-3">3</div>
+                                        <div class="font-bold text-[15px] text-brand-900 mb-2">탄력있는 V라인 완성</div>
+                                        <p class="text-[13px] text-brand-700 leading-relaxed">젖은 창호지가 마르듯 피부가 리프팅되어 마른 부종과 이중턱이 조각처럼 살아납니다.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accordion 3: 식습관 솔루션 (3D Tabs) -->
+        <div id="acc-3" class="accordion-item bg-white rounded-[2rem] shadow-sm border border-brand-100 overflow-hidden reveal glass-3d">
+            <button onclick="toggleAccordion('acc-3')" class="w-full px-6 md:px-8 py-6 flex items-center justify-between hover:bg-brand-50/50 transition-colors">
+                <div class="flex items-center text-left">
+                    <span class="font-eng italic text-2xl text-brand-400 mr-4">03</span>
+                    <h2 class="text-lg md:text-xl font-bold text-brand-900 font-serif">👑 [여왕의 식습관 솔루션] 기적의 식사법</h2>
+                </div>
+                <i class="fa-solid fa-chevron-down text-brand-400 transition-transform duration-300 accordion-icon"></i>
+            </button>
+            <div class="accordion-grid">
+                <div class="accordion-inner">
+                    <div class="px-6 md:px-8 pb-8 pt-2 border-t border-brand-100/50">
+                        <p class="text-[14px] text-brand-800 mb-6 leading-relaxed font-medium bg-brand-50/50 p-4 rounded-xl">
+                            모든 질병과 부종의 근원은 장에서 발생하는 독소입니다. 근본적인 체질 개선을 위해 일상에서도 쉽게 실천하실 수 있도록 정리된 맞춤형 식단 가이드입니다. 장청소(1~3일차) 기간에는 쌀밥(백미)을 철저히 배제하고, 내 몸의 온도를 올리며 피를 맑게 하는 <strong class="text-brand-900">'반찬식'</strong> 위주로 식사해야 합니다.
+                        </p>
+
+                        <!-- Trendy 3D TABS -->
+                        <div class="flex flex-wrap gap-2 mb-6 p-1 bg-brand-100/50 rounded-2xl">
+                            <button onclick="switchTab('diet', 'good')" id="btn-diet-good" class="flex-1 py-2.5 px-3 rounded-xl text-[13px] font-bold transition-all bg-white text-brand-900 shadow-sm border border-brand-100">✅ 권장 반찬</button>
+                            <button onclick="switchTab('diet', 'bad')" id="btn-diet-bad" class="flex-1 py-2.5 px-3 rounded-xl text-[13px] font-medium transition-all text-brand-600 hover:bg-white/50 border border-transparent">🚫 금지 식품</button>
+                            <button onclick="switchTab('diet', 'ex')" id="btn-diet-ex" class="flex-1 py-2.5 px-3 rounded-xl text-[13px] font-medium transition-all text-brand-600 hover:bg-white/50 border border-transparent">🍱 식단 예시</button>
+                        </div>
+
+                        <!-- Tab Content: Good -->
+                        <div id="tab-diet-good" class="tab-content active">
+                            <div class="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-brand-100">
+                                <p class="mb-4 text-brand-900 text-[14px] font-bold">가장 중요한 핵심은 <span class="bg-brand-100 px-2 py-0.5 rounded text-brand-800">'맵고 짭짤하게'</span> 드시는 것입니다.</p>
+                                <ul class="space-y-3 text-[14px] text-brand-700 mb-6">
+                                    <li><strong class="text-brand-900">1. 허브/향신 채소:</strong> 양파, 강황, 생강, 마늘, 대파, 쪽파, 고춧가루, 고추장, 청양고추 등 따뜻하고 매운 양념 듬뿍 사용.</li>
+                                    <li><strong class="text-brand-900">2. 뿌리류 음식:</strong> 시금치, 도라지, 더덕, 연근, 우엉, 무 등 권장.</li>
+                                    <li><strong class="text-brand-900">3. 발효/젓갈류:</strong> 추젓, 새우젓, 갓김치 등 김치류, 된장, 청국장 등. (유익균 생성 및 천일염 섭취)</li>
+                                    <li><strong class="text-brand-900">4. 해조류:</strong> 톳, 미역줄기, 다시마, 곱창김 등.</li>
+                                </ul>
+                                
+                                <div class="bg-brand-50/80 p-5 rounded-xl border border-brand-100">
+                                    <h4 class="font-bold text-brand-900 mb-3 text-[14px] border-b border-brand-200 pb-2">최고의 밥상 구성 가이드</h4>
+                                    <ul class="space-y-2 text-[13px] text-brand-800">
+                                        <li>• <strong class="text-brand-900">살짝 데치기:</strong> 야채 반찬은 반드시 데치거나 익혀서 '냉기' 빼기.</li>
+                                        <li>• <strong class="text-brand-900">맛있게 무치기:</strong> '천일염'과 고춧가루로 맵고 짭짤하게 무치기.</li>
+                                        <li>• <strong class="text-brand-900">다양한 구성:</strong> 매 끼니마다 3~4가지 반찬으로 구성.</li>
+                                        <li>• <strong class="text-brand-900">따뜻한 국물:</strong> 야채 듬뿍, 물은 적게 한 자박한 된장찌개.</li>
+                                        <li>• <strong class="text-brand-900">탄수화물 제한:</strong> 프로그램 중 단순당(백미)은 철저히 지양합니다.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab Content: Bad -->
+                        <div id="tab-diet-bad" class="tab-content">
+                            <div class="bg-rose-50/50 p-5 md:p-6 rounded-2xl border border-rose-100 shadow-sm">
+                                <p class="mb-4 text-[#8A3B3B] text-[14px] font-bold">장의 온도를 떨어뜨리고 혈관을 막는 다음 음식들은 완벽한 디톡스를 위해 <strong class="underline underline-offset-4">반드시 피해야</strong> 합니다.</p>
+                                <ul class="space-y-2.5 text-[14px] text-[#8A3B3B]">
+                                    <li><strong>1. 모든 과일:</strong> 냉성 식품으로 장을 급격히 차갑게 만듭니다.</li>
+                                    <li><strong>2. 생야채:</strong> 생배추, 오이, 당근 등을 날것으로 먹으면 냉기 유발.</li>
+                                    <li><strong>3. 찬물 및 찬 음료:</strong> 해독 효소 활동 방해.</li>
+                                    <li><strong>4. 육류 (가스 유발):</strong> 장에서 썩어 부패균의 먹이가 되며 혈관을 막습니다.</li>
+                                    <li><strong>5. 회 (날생선):</strong> 차가운 성질의 음식 피하기.</li>
+                                    <li><strong>6. 우유, 요구르트 (유제품):</strong> 장내 환경에 부적합.</li>
+                                    <li><strong>7. 과도한 단백질:</strong> 중성지방으로 변해 혈관을 막음.</li>
+                                    <li><strong>8. 단순당 음식:</strong> 백미, 떡, 빵 등은 염증 유발.</li>
+                                    <li><strong>9. 밀가루 음식:</strong> 장벽에 들러붙어 숙변 원인.</li>
+                                    <li><strong>10. 커피와 차 및 당류:</strong> 설탕, 꿀, 매실청, 녹차 등. (꿀/차는 약의 개념으로만)</li>
+                                    <li class="mt-4 bg-white p-3 rounded-xl border border-rose-200 shadow-sm text-rose-900"><strong>11. 저염식 (절대 금지):</strong> 염분 제한은 병을 키웁니다. 반드시 짜고 맵게 드세요!</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Tab Content: Examples -->
+                        <div id="tab-diet-ex" class="tab-content">
+                            <div class="bg-white p-5 rounded-2xl border border-brand-100 shadow-sm">
+                                <p class="text-[14px] text-brand-700 mb-5">1~3일차 장청소 기간에는 아침을 굶고 점심과 저녁에 밥 없이 오직 '반찬'만 배부르게 드시는 기간입니다.</p>
+                                
+                                <div class="grid gap-4 md:grid-cols-3 mb-6">
+                                    <div class="bg-brand-50 p-4 rounded-xl border border-brand-100">
+                                        <h4 class="font-bold text-brand-900 text-[13px] mb-2">예시 1: 기본 한식 밥상</h4>
+                                        <p class="text-[12px] text-brand-700 leading-relaxed">• 자박한 된장찌개(물적게)<br>• 시금치 무침(다진마늘 듬뿍)<br>• 더덕 고추장 무침<br>• 추젓 또는 새우젓</p>
+                                    </div>
+                                    <div class="bg-brand-50 p-4 rounded-xl border border-brand-100">
+                                        <h4 class="font-bold text-brand-900 text-[13px] mb-2">예시 2: 해독 밥상</h4>
+                                        <p class="text-[12px] text-brand-700 leading-relaxed">• 청국장 찌개(무 듬뿍)<br>• 도라지 볶음<br>• 미역줄기 또는 톳 무침<br>• 갓김치 또는 배추김치</p>
+                                    </div>
+                                    <div class="bg-brand-50 p-4 rounded-xl border border-brand-100">
+                                        <h4 class="font-bold text-brand-900 text-[13px] mb-2">예시 3: 허브/향신 밥상</h4>
+                                        <p class="text-[12px] text-brand-700 leading-relaxed">• 양파 마늘 대파 볶음(천일염)<br>• 연근 조림(간장, 천일염)<br>• 곱창김과 간장 양념장(청양고추)</p>
+                                    </div>
+                                </div>
+
+                                <div class="glass-orb p-4 rounded-xl flex items-start text-[13px] border border-white/60">
+                                    <i class="fa-solid fa-lightbulb text-brand-600 mr-3 mt-0.5 text-lg"></i>
+                                    <div>
+                                        <strong class="block text-brand-900 mb-1">식단 준비 시 핵심 3규칙</strong>
+                                        <span class="text-brand-800">1. 반드시 익히고 데치기 (생야채 금지)<br>2. 과감하게 맵고 짭짤하게 조리하기 (천일염 사용)<br>3. 밥 없이 반찬 식사 직후 영양 제품 섭취하기</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accordion 4: 3막 진행 가이드 -->
+        <div id="acc-4" class="accordion-item bg-white rounded-[2rem] shadow-sm border border-brand-100 overflow-hidden reveal glass-3d">
+            <button onclick="toggleAccordion('acc-4')" class="w-full px-6 md:px-8 py-6 flex items-center justify-between hover:bg-brand-50/50 transition-colors">
+                <div class="flex items-center text-left">
+                    <span class="font-eng italic text-2xl text-brand-400 mr-4">04</span>
+                    <h2 class="text-lg md:text-xl font-bold text-brand-900 font-serif">&lt;더 엠프레스 패키지&gt; 3막 진행 가이드</h2>
+                </div>
+                <i class="fa-solid fa-chevron-down text-brand-400 transition-transform duration-300 accordion-icon"></i>
+            </button>
+            <div class="accordion-grid border-t border-brand-100/50">
+                <div class="accordion-inner">
+                    <div class="px-6 md:px-8 pb-8 pt-2">
+                        <p class="text-[14px] text-brand-700 mb-6 leading-relaxed bg-brand-50/50 p-4 rounded-xl font-medium mt-4">
+                            본 프로그램은 6일 단위로 이어지는 총 3막(총 18일 연속)의 과정으로, 몸의 쓰레기를 비우고 장을 따뜻하게 데우며 깨끗한 천연 미네랄 영양을 채워 넣는 완벽한 세포 재생 주기입니다.
+                        </p>
+                        
+                        <!-- 경고 박스 -->
+                        <div class="bg-rose-50 border border-rose-200 p-5 rounded-2xl mb-6 shadow-sm">
+                            <h4 class="text-[#8A3B3B] font-bold mb-2 flex items-center text-[14px]">
+                                <i class="fa-solid fa-triangle-exclamation mr-2"></i> [중요 안내] 진행 사이클 헷갈림 방지
+                            </h4>
+                            <p class="text-[#8A3B3B] text-[13px] leading-relaxed">
+                                6일간의 진행 후 <strong>7일차에 쉬는 것이 아닙니다.</strong> 쉬는 날 없이 곧바로 다음 막의 1일차(반찬식)로 연이어 진행해야 합니다. 근본적인 체질 개선을 위해 이 연속 사이클을 지켜주세요!<br>
+                                <span class="block mt-3 bg-white px-3 py-2 rounded-lg text-center text-xs font-bold shadow-sm">(1~6일차 진행 ➔ 바로 다시 1일차로 진입 ➔ 1~6일차 진행 ➔ 바로 다시 1일차로 진입)</span>
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="p-5 bg-white border border-brand-100 rounded-2xl relative shadow-sm hover:shadow-md transition-shadow">
+                                <div class="absolute -left-2 -top-2 w-8 h-8 glass-orb text-brand-900 rounded-full flex items-center justify-center font-bold text-sm shadow-md border border-white/60">1</div>
+                                <h4 class="font-bold text-brand-900 mb-1 ml-4 text-[15px]">제 1단계: 장청소 기간 (1~3일차)</h4>
+                                <span class="text-brand-500 text-[12px] font-bold ml-4 block mb-3 bg-brand-50 inline-block px-2 py-0.5 rounded">배부른 반찬식 & 비움</span>
+                                <p class="text-[13px] text-brand-700 mb-3 ml-4">장벽에 붙어있는 오래된 독소와 가스를 배출하고 막힌 파이프라인을 열어줍니다.</p>
+                                <ul class="text-[13px] text-brand-800 bg-brand-50 p-3 rounded-xl ml-4 space-y-1">
+                                    <li><strong>• 식사법:</strong> 아침은 금식. 점심/저녁은 밥 없이 오직 '반찬'만 배부르게 드십니다. (절대 굶지 않음)</li>
+                                    <li><strong>• 영양:</strong> 식후 안내된 제품 복용.</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="p-5 bg-white border border-brand-100 rounded-2xl relative shadow-sm hover:shadow-md transition-shadow">
+                                <div class="absolute -left-2 -top-2 w-8 h-8 bg-brand-800 text-white rounded-full flex items-center justify-center font-bold text-sm shadow-md">2</div>
+                                <h4 class="font-bold text-brand-900 mb-1 ml-4 text-[15px]">제 2단계: 몸청소 기간 (4~6일차)</h4>
+                                <span class="text-brand-500 text-[12px] font-bold ml-4 block mb-3 bg-brand-50 inline-block px-2 py-0.5 rounded">메가 영양 단식 & 채움</span>
+                                <p class="text-[13px] text-brand-700 mb-3 ml-4">혈관 찌꺼기를 비워내고 맑은 피를 생성하여 산소와 미네랄을 공급합니다.</p>
+                                <ul class="text-[13px] text-brand-800 bg-brand-50 p-3 rounded-xl ml-4 space-y-1">
+                                    <li><strong>• 식사법:</strong> 3일간 일반 음식 전면 단식.</li>
+                                    <li><strong>• 메가 요법:</strong> 일반식 제한 대신 '고농축 영양 디톡스 제품' 집중 섭취로 기력 저하 없이 일상생활 가능.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accordion 5: 보석 라인업 (Horizontal Scroll 3D Cards) -->
+        <div id="acc-5" class="accordion-item bg-white rounded-[2rem] shadow-sm border border-brand-100 overflow-hidden reveal glass-3d">
+            <button onclick="toggleAccordion('acc-5')" class="w-full px-6 md:px-8 py-6 flex items-center justify-between hover:bg-brand-50/50 transition-colors">
+                <div class="flex items-center text-left">
+                    <span class="font-eng italic text-2xl text-brand-400 mr-4">05</span>
+                    <h2 class="text-lg md:text-xl font-bold text-brand-900 font-serif">[하트빌리지 보석들] 세포 영양 라인업</h2>
+                </div>
+                <i class="fa-solid fa-chevron-down text-brand-400 transition-transform duration-300 accordion-icon"></i>
+            </button>
+            <div class="accordion-grid border-t border-brand-100/50">
+                <div class="accordion-inner">
+                    <div class="pb-8 pt-6">
+                        <p class="px-6 md:px-8 text-[14px] text-brand-800 mb-6 leading-relaxed font-medium">
+                            소화 에너지를 전혀 낭비하지 않고 오직 세포 속으로 다이렉트로 흡수되어 해독과 재생을 돕는 <strong class="bg-brand-100 px-1 rounded">'고농축 세포의 밥'</strong>입니다. 윤지원 여왕님의 몸을 완벽하게 재건축할 핵심 보석들을 소개합니다.
+                        </p>
+
+                        <!-- Horizontal Scroll Container with 3D Cards -->
+                        <div class="flex overflow-x-auto hide-scrollbar gap-4 px-6 md:px-8 snap-x snap-mandatory pb-6">
+                            <!-- Items -->
+                            <div class="min-w-[260px] md:min-w-[280px] bg-white p-6 rounded-2xl shadow-sm border border-brand-100 snap-center flex-shrink-0 hover:-translate-y-1 transition-transform">
+                                <div class="w-12 h-12 glass-orb rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm border border-white/60">🌾</div>
+                                <h3 class="text-[16px] font-bold text-brand-900 mb-1">에너지 밀</h3>
+                                <p class="text-brand-500 text-[11px] font-bold mb-3 tracking-widest uppercase">세포의 완벽한 밥</p>
+                                <p class="text-[13px] text-brand-700 leading-relaxed">17종 통곡류와 8종 식물분말, 아미노산, 비타민, 미네랄 종합 영양식. 1포당 76kcal로 완벽 포만감을 주며 단식 중 근육/미네랄 손실 방어.</p>
+                            </div>
+                            <div class="min-w-[260px] md:min-w-[280px] bg-white p-6 rounded-2xl shadow-sm border border-brand-100 snap-center flex-shrink-0 hover:-translate-y-1 transition-transform">
+                                <div class="w-12 h-12 glass-orb rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm border border-white/60">🦠</div>
+                                <h3 class="text-[16px] font-bold text-brand-900 mb-1">생유 유산균</h3>
+                                <p class="text-brand-500 text-[11px] font-bold mb-3 tracking-widest uppercase">대자연의 빗자루</p>
+                                <p class="text-[13px] text-brand-700 leading-relaxed">1포 100억 마리 이상의 生 김치 유산균. 9m 장벽에 시멘트처럼 굳은 숙변과 찌꺼기를 빗자루처럼 빡빡 긁어내 배출시키는 1등 공신.</p>
+                            </div>
+                            <div class="min-w-[260px] md:min-w-[280px] bg-white p-6 rounded-2xl shadow-sm border border-brand-100 snap-center flex-shrink-0 hover:-translate-y-1 transition-transform">
+                                <div class="w-12 h-12 glass-orb rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm border border-white/60">🌿</div>
+                                <h3 class="text-[16px] font-bold text-brand-900 mb-1">내몸에 초록</h3>
+                                <p class="text-brand-500 text-[11px] font-bold mb-3 tracking-widest uppercase">부종과 신장 해독</p>
+                                <p class="text-[13px] text-brand-700 leading-relaxed">냉성(잎)과 온성(열매)의 완벽 음양 밸런스 차. 막힌 신장 해독으로 부종을 빼고 육류 소화 증진 및 체지방 분해 탁월.</p>
+                            </div>
+                            <div class="min-w-[260px] md:min-w-[280px] bg-white p-6 rounded-2xl shadow-sm border border-brand-100 snap-center flex-shrink-0 hover:-translate-y-1 transition-transform">
+                                <div class="w-12 h-12 glass-orb rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm border border-white/60">🍋</div>
+                                <h3 class="text-[16px] font-bold text-brand-900 mb-1">비타몬</h3>
+                                <p class="text-brand-500 text-[11px] font-bold mb-3 tracking-widest uppercase">위대한 대청소부</p>
+                                <p class="text-[13px] text-brand-700 leading-relaxed">고농축 메가 비타민C. 잉여분이 장으로 흘러가 유익균 번식에 좋은 '약산성(pH 5~6.5)'으로 코팅. 활성산소와 세포 염증을 끄는 소방수.</p>
+                            </div>
+                            <div class="min-w-[260px] md:min-w-[280px] bg-white p-6 rounded-2xl shadow-sm border border-brand-100 snap-center flex-shrink-0 hover:-translate-y-1 transition-transform">
+                                <div class="w-12 h-12 glass-orb rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm border border-white/60">🦴</div>
+                                <h3 class="text-[16px] font-bold text-brand-900 mb-1">제이칼슘</h3>
+                                <p class="text-brand-500 text-[11px] font-bold mb-3 tracking-widest uppercase">신경 안정 및 혈액 정화</p>
+                                <p class="text-[13px] text-brand-700 leading-relaxed">치아와 뼈 보호. 예민해진 신경과 근육을 깊게 이완시켜 수면 질 향상. 산성화되고 끈적해진 피를 맑은 알칼리로 중화시키는 핵심 미네랄.</p>
+                            </div>
+                            <div class="min-w-[260px] md:min-w-[280px] bg-white p-6 rounded-2xl shadow-sm border border-brand-100 snap-center flex-shrink-0 hover:-translate-y-1 transition-transform">
+                                <div class="w-12 h-12 glass-orb rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm border border-white/60">💨</div>
+                                <h3 class="text-[16px] font-bold text-brand-900 mb-1">숨클린</h3>
+                                <p class="text-brand-500 text-[11px] font-bold mb-3 tracking-widest uppercase">혈관 속 산소 공급기</p>
+                                <p class="text-[13px] text-brand-700 leading-relaxed">혈관 찌꺼기와 활성산소 청소로 어지럼증과 두통 개선. 뇌와 모세혈관 끝까지 깨끗한 산소길을 열어줍니다.</p>
+                            </div>
+                            <div class="min-w-[260px] md:min-w-[280px] bg-white p-6 rounded-2xl shadow-sm border border-brand-100 snap-center flex-shrink-0 hover:-translate-y-1 transition-transform">
+                                <div class="w-12 h-12 glass-orb rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm border border-white/60">🌪️</div>
+                                <h3 class="text-[16px] font-bold text-brand-900 mb-1">시원짱</h3>
+                                <p class="text-brand-500 text-[11px] font-bold mb-3 tracking-widest uppercase">장내 독소 불도저</p>
+                                <p class="text-[13px] text-brand-700 leading-relaxed">무력해진 장의 연동 운동을 강력 촉진. 9m 장벽 틈새의 숙변과 가스를 밖으로 밀어내어 복부 팽만감을 즉각 해소.</p>
+                            </div>
+                            <div class="min-w-[260px] md:min-w-[280px] bg-white p-6 rounded-2xl shadow-sm border border-brand-100 snap-center flex-shrink-0 hover:-translate-y-1 transition-transform">
+                                <div class="w-12 h-12 glass-orb rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm border border-white/60">🩸</div>
+                                <h3 class="text-[16px] font-bold text-brand-900 mb-1">인슈케어 & 땡큐파워</h3>
+                                <p class="text-brand-500 text-[11px] font-bold mb-3 tracking-widest uppercase">대사 정상화 및 에너지 충전</p>
+                                <p class="text-[13px] text-brand-700 leading-relaxed">인슐린 저항성 개선 및 간 집중 해독. 영양분이 에너지로 타오르도록 대사 스위치를 켜고 극강의 피로 회복을 돕는 자양강장제.</p>
+                            </div>
+                        </div>
+                        <p class="text-center text-[10px] text-brand-400 mt-1 tracking-widest uppercase"><i class="fa-solid fa-arrows-left-right text-[8px] mr-1"></i> Swipe to explore</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accordion 6: 실전 레시피 -->
+        <div id="acc-6" class="accordion-item bg-brand-900 text-brand-50 rounded-[2rem] shadow-floating border border-brand-700 overflow-hidden reveal">
+            <button onclick="toggleAccordion('acc-6')" class="w-full px-6 md:px-8 py-6 flex items-center justify-between hover:bg-brand-800 transition-colors">
+                <div class="flex items-center text-left">
+                    <span class="font-eng italic text-2xl text-brand-400 mr-4">06</span>
+                    <h2 class="text-lg md:text-xl font-bold text-white font-serif">실전 가이드: 여왕의 6일 기적 레시피</h2>
+                </div>
+                <i class="fa-solid fa-chevron-down text-brand-400 transition-transform duration-300 accordion-icon"></i>
+            </button>
+            <div class="accordion-grid border-t border-brand-800">
+                <div class="accordion-inner">
+                    <div class="px-6 md:px-8 pb-8 pt-6">
+                        
+                        <!-- 안심가이드 아코디언 내부 (가장 중요) -->
+                        <details class="bg-white/10 backdrop-blur-sm p-5 rounded-2xl border border-white/20 mb-8 cursor-pointer group hover:bg-white/20 transition-colors">
+                            <summary class="font-bold text-brand-300 flex justify-between items-center outline-none list-none text-[14px] md:text-[15px]">
+                                💌 생유+비타몬 하루 15포 메가요법, 안전할까요?
+                                <span class="bg-brand-800 text-[11px] px-2 py-1 rounded text-white shadow-sm">답변 보기 <i class="fa-solid fa-chevron-down ml-1 group-open:rotate-180 transition"></i></span>
+                            </summary>
+                            <div class="mt-4 pt-4 border-t border-white/10 text-[13px] text-brand-100 space-y-4">
+                                <p>하루 아침 5포, 점심 5포, 저녁 5포씩 들어가는 양에 놀라셨나요? 그 두려움을 확신으로 바꿔드릴 대자연의 진리입니다.</p>
+                                <div>
+                                    <strong class="text-white block mb-0.5">1️⃣ 거대한 '사발'의 법칙</strong>
+                                    인간의 몸은 거대한 사발과 같습니다. 9m 장벽에 붙은 숙변을 청소하려면 권장량(종재기)으로는 어림없습니다. 사발처럼 넘치게 쏟아붓는 메가요법이 필요합니다!
+                                </div>
+                                <div>
+                                    <strong class="text-white block mb-0.5">2️⃣ 생유 15포의 기적</strong>
+                                    시중의 1알로는 유해균의 텃세를 이길 수 없습니다. 거친 식이섬유가 숙변을 빗자루처럼 빡빡 긁어내어 쓸어버립니다.
+                                </div>
+                                <div>
+                                    <strong class="text-white block mb-0.5">3️⃣ 비타몬 15포의 기적</strong>
+                                    다 흡수되지 못하고 흘러내린 비타민C가 장 전체를 유익균이 번식하기 좋은 '완벽한 약산성'으로 코팅합니다. 아무리 부어도 부작용이 없으니 안심하세요.
+                                </div>
+                                <div class="bg-brand-900 border border-brand-600 p-3 rounded-xl mt-2 text-center shadow-inner">
+                                    <strong class="text-brand-400 block text-[12px] mb-1 tracking-wider">🔥 위대한 재건축(오토파지)의 시작!</strong>
+                                    하수구가 뚫리고 뱃속 독가스가 빠져나갑니다. 백혈구들이 늙은 세포를 청소하는 놀라운 쾌감과 치유의 과정을 온전히 즐겨보세요! 하트빌리지가 함께합니다 💖
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- Trendy 3D Tabs for Recipe -->
+                        <div class="flex flex-wrap gap-2 mb-6 p-1 bg-black/20 rounded-2xl border border-white/10">
+                            <button onclick="switchTab('recipe', 'mega')" id="btn-recipe-mega" class="flex-1 py-2.5 px-3 rounded-xl text-[13px] font-bold transition-all bg-brand-400 text-brand-900 shadow-md border border-white/40">💎 메가요법(추천)</button>
+                            <button onclick="switchTab('recipe', 'basic')" id="btn-recipe-basic" class="flex-1 py-2.5 px-3 rounded-xl text-[13px] font-medium transition-all text-brand-200 hover:bg-white/10 border border-transparent">🌿 기본요법</button>
+                            <button onclick="switchTab('recipe', 'tip')" id="btn-recipe-tip" class="flex-1 py-2.5 px-3 rounded-xl text-[13px] font-medium transition-all text-brand-200 hover:bg-white/10 border border-transparent">💊 복용 팁</button>
+                        </div>
+
+                        <!-- Tab: Mega -->
+                        <div id="tab-recipe-mega" class="tab-content active text-brand-900">
+                            <div class="bg-white p-5 rounded-2xl shadow-sm">
+                                <h4 class="font-bold text-center text-brand-600 mb-4 border-b border-brand-100 pb-2 text-[14px]">메가요법: 생유+비타몬 집중</h4>
+                                <div class="space-y-4 text-[13px]">
+                                    <div class="bg-brand-50 p-4 rounded-xl border border-brand-100">
+                                        <strong class="text-brand-900 block border-b border-brand-200 pb-2 mb-3">■ 1~3일차 (장청소 반찬식)</strong>
+                                        <ul class="space-y-2">
+                                            <li><span class="font-bold text-brand-700">기상공복:</span> 해죽순차500ml + 숨클린1 + 초록2 + 천일염 (뜨겁게)</li>
+                                            <li><span class="font-bold text-brand-700">아침(식사X):</span> 에너지밀1, 제이칼슘2, 땡큐파워1, 시원짱2, <span class="bg-rose-100 text-rose-600 px-1 rounded font-bold">생유5</span>, 루테인3, <span class="bg-rose-100 text-rose-600 px-1 rounded font-bold">비타몬5</span></li>
+                                            <li><span class="font-bold text-brand-700">점심:</span> 식전(인슈케어2, 에너지밀1) / 식후(숨클린1, 제이칼슘2, <span class="bg-rose-100 text-rose-600 px-1 rounded font-bold">생유5</span>, 초록2, 루테인3, <span class="bg-rose-100 text-rose-600 px-1 rounded font-bold">비타몬5</span>)</li>
+                                            <li><span class="font-bold text-brand-700">저녁:</span> 식전(인슈케어2, 에너지밀1) / 식후(숨클린1, 제이칼슘2, 땡큐파워1, 시원짱2, <span class="bg-rose-100 text-rose-600 px-1 rounded font-bold">생유5</span>, 초록2, 루테인3, <span class="bg-rose-100 text-rose-600 px-1 rounded font-bold">비타몬5</span>)</li>
+                                            <li><span class="font-bold text-brand-700">취침 전:</span> 제이칼슘2</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-brand-50 p-4 rounded-xl border border-brand-100">
+                                        <strong class="text-brand-900 block border-b border-brand-200 pb-2 mb-3">■ 4~6일차 (몸청소 단식)</strong>
+                                        <ul class="space-y-2">
+                                            <li><span class="font-bold text-brand-700">기상공복:</span> 해죽순차500ml + 숨클린1 + 초록2 + 천일염</li>
+                                            <li><span class="font-bold text-brand-700">아침:</span> 에너지밀1, 제이칼슘2, 땡큐파워1, <span class="bg-rose-100 text-rose-600 px-1 rounded font-bold">생유5</span>, 루테인3, <span class="bg-rose-100 text-rose-600 px-1 rounded font-bold">비타몬5</span></li>
+                                            <li><span class="font-bold text-brand-700">점심:</span> 에너지밀1, 숨클린1, 제이칼슘2, <span class="bg-rose-100 text-rose-600 px-1 rounded font-bold">생유5</span>, 초록2, 루테인3, <span class="bg-rose-100 text-rose-600 px-1 rounded font-bold">비타몬5</span>, 인슈케어2</li>
+                                            <li><span class="font-bold text-brand-700">저녁:</span> 에너지밀1, 숨클린1, 제이칼슘2, 땡큐파워1, 시원짱2, <span class="bg-rose-100 text-rose-600 px-1 rounded font-bold">생유5</span>, 초록2, 루테인3, <span class="bg-rose-100 text-rose-600 px-1 rounded font-bold">비타몬5</span>, 인슈케어2</li>
+                                            <li><span class="font-bold text-brand-700">취침 전:</span> 제이칼슘2</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p class="text-[11px] text-brand-500 mt-4 text-center tracking-widest font-light bg-brand-50 py-2 rounded-lg">※ 메가요법은 2막까지 구성으로 진행 가능하며, 이후 추가 구매가 필요할 수 있습니다.</p>
+                            </div>
+                        </div>
+
+                        <!-- Tab: Basic -->
+                        <div id="tab-recipe-basic" class="tab-content text-brand-900">
+                            <div class="bg-white p-5 rounded-2xl shadow-sm">
+                                <h4 class="font-bold text-center text-brand-600 mb-4 border-b border-brand-100 pb-2 text-[14px]">기본요법: 정량 복용</h4>
+                                <div class="space-y-4 text-[13px]">
+                                    <div class="bg-brand-50 p-4 rounded-xl border border-brand-100">
+                                        <strong class="text-brand-900 block border-b border-brand-200 pb-2 mb-3">■ 1~3일차 (장청소 반찬식)</strong>
+                                        <ul class="space-y-2">
+                                            <li><span class="font-bold text-brand-700">기상:</span> 해죽순차500ml + 숨클린1 + 초록2 + 천일염</li>
+                                            <li><span class="font-bold text-brand-700">아침(식사X):</span> 에너지밀1, 제이칼슘2, 땡큐파워1, 시원짱2, 생유1, 루테인3, 비타몬1</li>
+                                            <li><span class="font-bold text-brand-700">점심:</span> 식전(인슈케어2, 에너지밀1) / 식후(숨클린1, 제이칼슘2, 생유1, 초록2, 루테인3, 비타몬2)</li>
+                                            <li><span class="font-bold text-brand-700">저녁:</span> 식전(인슈케어2, 에너지밀1) / 식후(숨클린1, 제이칼슘2, 땡큐파워1, 시원짱2, 생유1, 초록2, 루테인3, 비타몬2)</li>
+                                            <li><span class="font-bold text-brand-700">취침:</span> 제이칼슘2</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-brand-50 p-4 rounded-xl border border-brand-100">
+                                        <strong class="text-brand-900 block border-b border-brand-200 pb-2 mb-3">■ 4~6일차 (몸청소 단식)</strong>
+                                        <ul class="space-y-2">
+                                            <li><span class="font-bold text-brand-700">기상:</span> 해죽순차500ml + 숨클린1 + 초록2 + 천일염</li>
+                                            <li><span class="font-bold text-brand-700">아침:</span> 에너지밀1, 제이칼슘2, 땡큐파워1, 생유1, 루테인3, 비타몬1</li>
+                                            <li><span class="font-bold text-brand-700">점심:</span> 에너지밀1, 숨클린1, 제이칼슘2, 생유1, 초록2, 루테인3, 비타몬2, 인슈케어2</li>
+                                            <li><span class="font-bold text-brand-700">저녁:</span> 에너지밀1, 숨클린1, 제이칼슘2, 땡큐파워1, 시원짱2, 생유1, 초록2, 루테인3, 비타몬2, 인슈케어2</li>
+                                            <li><span class="font-bold text-brand-700">취침:</span> 제이칼슘2</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab: Tips -->
+                        <div id="tab-recipe-tip" class="tab-content text-brand-900">
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-brand-100">
+                                <ul class="space-y-4 text-[14px] text-brand-700">
+                                    <li class="flex items-start"><i class="fa-solid fa-mug-hot text-brand-500 mt-1 mr-3 text-lg"></i><div><strong class="text-brand-900 font-medium">기본 음용:</strong> 따뜻한 해죽순 차와 천일염(소금)을 타서 드시면 더욱 좋습니다.</div></li>
+                                    <li class="flex items-start"><i class="fa-solid fa-capsules text-brand-500 mt-1 mr-3 text-lg"></i><div><strong class="text-brand-900 font-medium">인슈케어:</strong> 식전에 드시면 가장 좋습니다.</div></li>
+                                    <li class="flex items-start"><i class="fa-solid fa-bowl-rice text-brand-500 mt-1 mr-3 text-lg"></i><div><strong class="text-brand-900 font-medium">에너지 밀:</strong> 반찬식 기간 식사 전 먼저 드시면 과식을 방지합니다. 해죽순 차 반 컵에 섞어 죽처럼 꼭꼭 씹어 드세요.</div></li>
+                                    <li class="flex items-start"><i class="fa-solid fa-leaf text-brand-500 mt-1 mr-3 text-lg"></i><div><strong class="text-brand-900 font-medium">숨클린 & 초록:</strong> 기상 후 칵테일 요법으로 뜨겁게 차처럼 드세요.</div></li>
+                                    <li class="flex items-start"><i class="fa-solid fa-bone text-brand-500 mt-1 mr-3 text-lg"></i><div><strong class="text-brand-900 font-medium">제이칼슘:</strong> 칼슘 분말이 뿜어져 나올 수 있으니 충분한 수분과 함께 삼키세요.</div></li>
+                                    <li class="flex items-start"><i class="fa-solid fa-face-grimace text-brand-500 mt-1 mr-3 text-lg"></i><div><strong class="text-brand-900 font-medium">시원짱 (환):</strong> 잇몸에 붙으면 씁니다. 물을 머금고 목 안쪽까지 털어 삼키세요.</div></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accordion 7 & 8: 테라피 & 명현현상 -->
+        <div class="grid md:grid-cols-2 gap-6">
+            <div id="acc-7" class="accordion-item bg-white rounded-[2rem] shadow-sm border border-brand-100 overflow-hidden reveal glass-3d">
+                <button onclick="toggleAccordion('acc-7')" class="w-full px-6 py-6 flex items-center justify-between hover:bg-brand-50/50 transition-colors">
+                    <div class="flex items-center text-left">
+                        <span class="font-eng italic text-xl text-brand-400 mr-4">07</span>
+                        <h2 class="text-base font-bold text-brand-900 font-serif">VIP 시너지 테라피</h2>
+                    </div>
+                    <i class="fa-solid fa-chevron-down text-brand-400 transition-transform duration-300 accordion-icon"></i>
+                </button>
+                <div class="accordion-grid border-t border-brand-100/50">
+                    <div class="accordion-inner">
+                        <div class="px-6 py-8 text-[13px] text-brand-700 leading-relaxed bg-brand-50/30">
+                            <p class="mb-5 bg-white p-3 rounded-xl border border-brand-100 shadow-sm font-medium">디톡스가 속을 비우면, 테라피는 밖에서 뼈와 림프를 만져 극적인 조각 라인을 완성합니다. (주 2~3회 권장)</p>
+                            <div class="space-y-4">
+                                <div class="glass-orb p-4 rounded-xl border border-white/60">
+                                    <strong class="text-brand-900 font-bold block mb-1"><i class="fa-solid fa-fire text-red-400 mr-1.5"></i> 심부 체온(돔) 테라피</strong>
+                                    복부를 데워 멈춘 피를 돌게 하고 체온을 올려 냉기와 붓기를 배출.
+                                </div>
+                                <div class="glass-orb p-4 rounded-xl border border-white/60">
+                                    <strong class="text-brand-900 font-bold block mb-1"><i class="fa-solid fa-spa text-brand-400 mr-1.5"></i> 얼굴/전신 아우라 테라피</strong>
+                                    붓기를 조각하듯 리프팅하고 굳은 목/골반을 뚫어 마른 부종 제거. 전후 극적인 변화.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="acc-8" class="accordion-item bg-white rounded-[2rem] shadow-sm border border-brand-100 overflow-hidden reveal glass-3d">
+                <button onclick="toggleAccordion('acc-8')" class="w-full px-6 py-6 flex items-center justify-between hover:bg-brand-50/50 transition-colors">
+                    <div class="flex items-center text-left">
+                        <span class="font-eng italic text-xl text-brand-400 mr-4">08</span>
+                        <h2 class="text-base font-bold text-brand-900 font-serif">명현 현상 안내</h2>
+                    </div>
+                    <i class="fa-solid fa-chevron-down text-brand-400 transition-transform duration-300 accordion-icon"></i>
+                </button>
+                <div class="accordion-grid border-t border-brand-100/50">
+                    <div class="accordion-inner">
+                        <div class="px-6 py-8 text-[13px] text-brand-700 leading-relaxed bg-brand-50/30">
+                            <p class="mb-5 bg-white p-3 rounded-xl border border-brand-100 shadow-sm font-medium">세포 정상화 과정 중 일시적인 명현 현상(호전 반응)이 나타날 수 있습니다. 치유의 건강한 신호입니다.</p>
+                            <div class="space-y-4">
+                                <div class="glass-orb p-4 rounded-xl border border-white/60">
+                                    <strong class="text-brand-900 font-bold block mb-1"><i class="fa-solid fa-head-side-mask text-brand-400 mr-1.5"></i> 예상 증상</strong>
+                                    피부 트러블, 간지러움증, 가벼운 몸살 기운 등
+                                </div>
+                                <div class="glass-orb p-4 rounded-xl border border-white/60">
+                                    <strong class="text-brand-900 font-bold block mb-1"><i class="fa-solid fa-heart-pulse text-brand-400 mr-1.5"></i> 솔루션</strong>
+                                    당황하지 마시고 원장님께 말씀해 주세요. 빠르게 독소를 이겨내도록 칼슘/비타곤 등 맞춤 영양 즉각 처방.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accordion 9: 주의사항 -->
+        <div id="acc-9" class="accordion-item bg-white rounded-[2rem] shadow-sm border border-brand-100 overflow-hidden reveal glass-3d">
+            <button onclick="toggleAccordion('acc-9')" class="w-full px-6 md:px-8 py-6 flex items-center justify-between hover:bg-brand-50/50 transition-colors">
+                <div class="flex items-center text-left">
+                    <span class="font-eng italic text-2xl text-brand-400 mr-4">09</span>
+                    <h2 class="text-lg md:text-xl font-bold text-[#8A3B3B] font-serif">⚠️ 필수 주의사항 4가지</h2>
+                </div>
+                <i class="fa-solid fa-chevron-down text-brand-400 transition-transform duration-300 accordion-icon"></i>
+            </button>
+            <div class="accordion-grid border-t border-brand-100/50">
+                <div class="accordion-inner">
+                    <div class="px-6 md:px-8 py-8 bg-rose-50/30">
+                        <p class="text-[14px] text-brand-800 mb-6 font-medium text-center">안전하고 완벽한 해독 효과를 이끌어내기 위해 반드시 지켜주세요.</p>
+                        <div class="grid md:grid-cols-2 gap-4 text-[13px]">
+                            <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm hover:-translate-y-1 transition-transform">
+                                <strong class="text-brand-900 font-bold block mb-2 border-b border-brand-100 pb-2">1. 물을 억지로 마시지 마세요.</strong>
+                                <span class="text-brand-700 leading-relaxed">의식적으로 물을 많이 마시면 밸런스가 깨져 부종을 유발합니다. 갈증이 날 때만 소량씩 드세요.</span>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm hover:-translate-y-1 transition-transform">
+                                <strong class="text-brand-900 font-bold block mb-2 border-b border-brand-100 pb-2">2. 과도한 운동은 지양하세요.</strong>
+                                <span class="text-brand-700 leading-relaxed">억지로 땀을 빼면 몸을 혹사시킵니다. 가벼운 스트레칭이나 산책만으로 충분합니다.</span>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm hover:-translate-y-1 transition-transform">
+                                <strong class="text-brand-900 font-bold block mb-2 border-b border-brand-100 pb-2">3. 따뜻한 곳에서 푹 쉬어주세요.</strong>
+                                <span class="text-brand-700 leading-relaxed">온열 테라피를 병행하며 뱃속을 데워주시면 몸이 스스로 독소와 지방을 배출합니다.</span>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm hover:-translate-y-1 transition-transform">
+                                <strong class="text-brand-900 font-bold block mb-2 border-b border-brand-100 pb-2">4. 약물 복용 사전 공유</strong>
+                                <span class="text-brand-700 leading-relaxed">정기적인 병원 처방약이 있다면 무단으로 끊지 마시고 진행 전 원장님과 상의하세요.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Minimalist Letter Section -->
+    <section class="max-w-3xl mx-auto px-6 mt-32 mb-20 reveal">
+        <div class="border-t border-b border-brand-200 py-16 text-center relative">
+            <span class="font-eng italic text-3xl text-brand-300 block mb-6">Sincerely,</span>
+            
+            <p class="text-[18px] md:text-[22px] font-serif italic text-brand-800 mb-10 leading-relaxed px-4 text-justify" style="text-align-last: center;">
+                "알고 봤더니 다이어트와 건강 회복은 너무나 쉬운 거였구나."
+            </p>
+            
+            <p class="text-[14px] text-brand-600 leading-[1.8] mb-10 font-light text-justify" style="text-align-last: center;">
+                여왕님, 18일 후에는 분명 이렇게 느끼시게 될 것입니다.<br>
+                저희 하트빌리지의 가이드와 자연의 이치를 전적으로 믿어주시고,<br>
+                가장 편안하고 여유로운 마음으로 이번 &lt;여왕의 풀코스&gt; 여정을 즐겨주시기 바랍니다.<br>
+                모든 과정은 저희가 완벽하게 호위하겠습니다.
+            </p>
+
+            <p class="font-sans font-medium tracking-[0.2em] text-brand-900 text-[11px] uppercase">
+                하트빌리지 사랑 대표 드림
+            </p>
+        </div>
+    </section>
+
+    <footer class="text-center pb-10 text-brand-400 text-[10px] tracking-[0.2em] font-light uppercase">
+        © 2026 Heart Village. All rights reserved.
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        function switchTab(group, tabId) {
+            const contents = document.querySelectorAll(`[id^="tab-${group}-"]`);
+            contents.forEach(c => c.classList.remove('active'));
+            
+            const buttons = document.querySelectorAll(`[id^="btn-${group}-"]`);
+            buttons.forEach(b => {
+                b.classList.remove('bg-brand-400', 'text-brand-900', 'shadow-md', 'border-white/40', 'bg-white', 'border-brand-100');
+                if(group === 'recipe') {
+                    b.classList.add('bg-transparent', 'text-brand-200', 'border-transparent');
+                } else {
+                    b.classList.add('bg-transparent', 'text-brand-600', 'border-transparent');
+                }
+            });
+
+            document.getElementById(`tab-${group}-${tabId}`).classList.add('active');
+            
+            const activeBtn = document.getElementById(`btn-${group}-${tabId}`);
+            activeBtn.classList.remove('bg-transparent', 'text-brand-200', 'text-brand-600', 'border-transparent');
+            
+            if(group === 'recipe') {
+                activeBtn.classList.add('bg-brand-400', 'text-brand-900', 'shadow-md', 'border-white/40');
+            } else {
+                activeBtn.classList.add('bg-white', 'text-brand-900', 'shadow-sm', 'border-brand-100');
+            }
+            
+            requestAnimationFrame(() => {
+                const accordionGrid = activeBtn.closest('.accordion-grid');
+                if(accordionGrid && accordionGrid.classList.contains('open')) {
+                    accordionGrid.style.gridTemplateRows = '1fr'; 
+                }
+            });
+        }
+
+        function toggleAccordion(id) {
+            const wrapper = document.getElementById(id);
+            const grid = wrapper.querySelector('.accordion-grid');
+            const icon = wrapper.querySelector('.accordion-icon');
+            
+            if (grid.classList.contains('open')) {
+                grid.classList.remove('open');
+                icon.style.transform = 'rotate(0deg)';
+                wrapper.classList.remove('border-brand-300', 'shadow-md');
+                wrapper.classList.add('border-brand-100');
+            } else {
+                grid.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+                wrapper.classList.add('border-brand-300', 'shadow-md');
+                wrapper.classList.remove('border-brand-100');
+            }
+        }
+
+        function openAccordionAndScroll(id) {
+            const wrapper = document.getElementById(id);
+            const grid = wrapper.querySelector('.accordion-grid');
+            const icon = wrapper.querySelector('.accordion-icon');
+            
+            if (!grid.classList.contains('open')) {
+                grid.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+                wrapper.classList.add('border-brand-300', 'shadow-md');
+                wrapper.classList.remove('border-brand-100');
+            }
+            
+            setTimeout(() => {
+                const y = wrapper.getBoundingClientRect().top + window.scrollY - 40;
+                window.scrollTo({top: y, behavior: 'smooth'});
+            }, 100);
+        }
+
+        let allExpanded = false;
+        function toggleAllAccordions() {
+            const grids = document.querySelectorAll('.accordion-grid');
+            const wrappers = document.querySelectorAll('.accordion-item');
+            const icons = document.querySelectorAll('.accordion-icon');
+            const btn = document.getElementById('toggleAllBtn');
+
+            allExpanded = !allExpanded;
+
+            grids.forEach((grid, index) => {
+                if(allExpanded) {
+                    grid.classList.add('open');
+                    icons[index].style.transform = 'rotate(180deg)';
+                    wrappers[index].classList.add('border-brand-300', 'shadow-md');
+                    wrappers[index].classList.remove('border-brand-100');
+                } else {
+                    grid.classList.remove('open');
+                    icons[index].style.transform = 'rotate(0deg)';
+                    wrappers[index].classList.remove('border-brand-300', 'shadow-md');
+                    wrappers[index].classList.add('border-brand-100');
+                }
+            });
+
+            btn.innerHTML = allExpanded ? '전체 내용 접기 <i class="fa-solid fa-angles-up ml-2"></i>' : '전체 내용 펼쳐보기 <i class="fa-solid fa-angles-down ml-2"></i>';
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach((elem) => {
+                observer.observe(elem);
+            });
+
+            setTimeout(() => {
+                const firstAcc = document.getElementById('acc-1');
+                if(firstAcc) {
+                    firstAcc.querySelector('.accordion-grid').classList.add('open');
+                    firstAcc.querySelector('.accordion-icon').style.transform = 'rotate(180deg)';
+                    firstAcc.classList.add('border-brand-300', 'shadow-md');
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>
